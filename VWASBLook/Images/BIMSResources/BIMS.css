@@ -1,0 +1,71 @@
+/********************************************
+  Page Layout
+********************************************/
+
+div.page_banner img.logo
+{
+	position: absolute;
+	top: 28px;
+	left: 10px;
+}
+
+div.page_banner
+{
+	background-color: #8CAEE7;
+	padding-top: 10px;
+	padding-left: 70px;
+	padding-right: 10px;
+	height: 60px;
+	border-top: 1px solid #ACF;
+	border-bottom: 1px solid #68C;
+}
+
+div.page_banner div.user_details
+{
+	text-align: right;
+	margin-top: -6px;
+}
+
+div.page_banner table
+{
+	width: 100%;
+}
+
+div.page_banner table tr
+{
+	vertical-align: top;
+}
+
+div.page_banner div.user_details div
+{
+	line-height: 18px;
+}
+
+div.page_banner div.user_details div.name
+{
+	color: #339;
+}
+
+div.page_banner div.title
+{
+	margin-top: -6px;
+	padding-right: 1em;
+	white-space: nowrap;
+	color: #003;
+	font-size: 200%;
+	font-weight: bold;
+}
+
+div.page_banner div.tagline
+{
+	color: #339;
+	position: absolute;
+	top: 65px;
+}
+
+div.page_body
+{
+	margin-left: 10px;
+	margin-right: 10px;
+	margin-top: 10px;
+}

@@ -1,0 +1,41 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/win32/plugins/SecurityPlugin
+http://squeakvm.org/svn/squeak
+
+
+
+2008-04-11T08:09:54.429663Z
+1849
+bernd
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+sqWin32Security.c
+file
+
+
+
+
+2008-09-30T01:29:37.000000Z
+6f71a1e5326a300407f7eac3a64669b6
+2008-04-11T08:09:54.429663Z
+1849
+bernd
+has-props
+

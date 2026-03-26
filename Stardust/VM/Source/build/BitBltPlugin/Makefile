@@ -1,0 +1,179 @@
+# Makefile.plg.in -- default rules for plugins		-*- makefile -*-
+# 
+#   Copyright (C) 1996-2004 by Ian Piumarta and other authors/contributors
+#                              listed elsewhere in this file.
+#   All rights reserved.
+#   
+#   This file is part of Unix Squeak.
+# 
+#   Permission is hereby granted, free of charge, to any person obtaining a copy
+#   of this software and associated documentation files (the "Software"), to deal
+#   in the Software without restriction, including without limitation the rights
+#   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+#   copies of the Software, and to permit persons to whom the Software is
+#   furnished to do so, subject to the following conditions:
+# 
+#   The above copyright notice and this permission notice shall be included in
+#   all copies or substantial portions of the Software.
+# 
+#   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+#   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+#   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+#   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+#   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+#   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+#   SOFTWARE.
+# 
+# Author: ian.piumarta@inria.fr
+# 
+# Last edited: 2006-10-18 10:13:37 by piumarta on emilia.local
+
+
+# make.cfg.in -- mf fragment for configured variables		-*- makefile -*-
+# 
+#   Copyright (C) 1996-2004 by Ian Piumarta and other authors/contributors
+#                              listed elsewhere in this file.
+#   All rights reserved.
+#   
+#   This file is part of Unix Squeak.
+# 
+#   Permission is hereby granted, free of charge, to any person obtaining a copy
+#   of this software and associated documentation files (the "Software"), to deal
+#   in the Software without restriction, including without limitation the rights
+#   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+#   copies of the Software, and to permit persons to whom the Software is
+#   furnished to do so, subject to the following conditions:
+# 
+#   The above copyright notice and this permission notice shall be included in
+#   all copies or substantial portions of the Software.
+# 
+#   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+#   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+#   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+#   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+#   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+#   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+#   SOFTWARE.
+
+# Author: Ian.Piumarta@inria.fr
+# 
+# Last edited: 2006-10-18 10:13:59 by piumarta on emilia.local
+
+MAKEFLAGS=	--no-print-directory
+
+
+
+VM_MAJOR=	3
+VM_MINOR=	10
+VM_RELEASE=	1
+VM_VERSION=	3.10-1
+
+SQ_MAJOR=	3
+SQ_MINOR=	10
+SQ_UPDATE=	7159
+SQ_VERSION=	3.10-7159
+
+DEVEL=		@DEVEL@
+
+host=		i386-apple-darwin9.5.0
+host_cpu=	i386
+host_vendor=	apple
+host_os=	darwin9.5.0
+
+topdir=		/Users/antony/Development/Squeak/VM/Source/3.10-1
+cfgdir=		/Users/antony/Development/Squeak/VM/Source/3.10-1/platforms/unix/config
+srcdir=		/Users/antony/Development/Squeak/VM/Source/3.10-1/src
+blddir=		/Users/antony/Development/Squeak/VM/Source/build
+
+top_builddir=	/Users/antony/Development/Squeak/VM/Source/build
+
+prefix=		/usr/local
+exec_prefix=	${prefix}
+
+bindir=		${exec_prefix}/bin
+libdir=		${exec_prefix}/lib
+datadir=	${prefix}/share
+mandir=		${prefix}/share/man
+imgdir=		${prefix}/lib/squeak
+plgdir=		/usr/local/lib/squeak/3.10-1
+docdir=		$(prefix)/doc/squeak
+
+SHELL=		/bin/sh
+MKINSTALLDIRS=	$(SHELL) $(cfgdir)/mkinstalldirs
+INSTALL=	/usr/bin/install -c
+INSTALL_PROG=	${INSTALL} $(INSTALL_ARGS)
+INSTALL_DATA=	${INSTALL} -m 644 $(INSTALL_ARGS)
+UNINSTALL=	$(SHELL) $(cfgdir)/uninstall
+AS=		as
+AWK=		awk
+RANLIB=		ranlib
+LIBTOOL=	$(SHELL) $(top_builddir)/libtool
+NM=		/usr/bin/nm -p
+LN=		ln
+LN_S=		ln -s
+
+CC=		gcc
+DEFS=		-DHAVE_CONFIG_H
+INCLUDES=	-I/Users/antony/Development/Squeak/VM/Source/build -I/Users/antony/Development/Squeak/VM/Source/3.10-1/platforms/unix/vm -I/Users/antony/Development/Squeak/VM/Source/3.10-1/platforms/Cross/vm -I/Users/antony/Development/Squeak/VM/Source/3.10-1/src/vm
+CPPFLAGS=	
+CFLAGS=		 -I/opt/local/include -I/opt/local/include/freetype2 -fomit-frame-pointer -DLSB_FIRST=1
+WFLAGS=		-Wall -Wno-unknown-pragmas
+LDFLAGS=	-L/opt/local/lib -lfreetype
+SOFLAGS=	@SOFLAGS@
+LIBM_CFLAGS=	-O -fomit-frame-pointer
+
+LIBS=		-lm  -framework CoreFoundation -framework CoreServices
+
+X_CFLAGS=	 -I/opt/local/include -I/opt/local/include/freetype2 -fomit-frame-pointer -DLSB_FIRST=1
+X_INCLUDES=	-I/Users/antony/Development/Squeak/VM/Source/build -I/Users/antony/Development/Squeak/VM/Source/3.10-1/platforms/unix/vm -I/Users/antony/Development/Squeak/VM/Source/3.10-1/platforms/Cross/vm -I/Users/antony/Development/Squeak/VM/Source/3.10-1/src/vm
+X_LIBS=		-lm 
+
+LIB_UUID=	
+
+FFI_DIR=	/Users/antony/Development/Squeak/VM/Source/3.10-1/platforms/unix/plugins/SqueakFFIPrims
+FFI_C=		any-libffi
+FFI_S=		any-libffi-asm
+FFI_O=		any-libffi$o any-libffi-asm$o
+
+INTERP=		gnu-interp
+
+VM_APP_ICONS=	${prefix}/lib/squeak/SqueakVM.icns
+
+npsqueak=	
+install_nps=	
+uninstall_nps=	
+
+# make.ext.in -- mf fragment for external plugins		-*- makefile -*-
+# 
+# Author: Ian.Piumarta@inria.fr
+# 
+# Last edited: 2003-08-07 09:09:59 by piumarta on emilia.inria.fr
+
+o		= .lo
+a		= .la
+COMPILE		= $(LIBTOOL) --mode=compile \
+		  $(CC) $(CFLAGS) $(XCFLAGS) $(DEFS) $(XDEFS) \
+		  $(INCLUDES) $(XINCLUDES) $(CPPFLAGS) $(XCPPFLAGS) -c -o
+LINK		= $(LIBTOOL) --mode=link \
+		  $(CC) $(CFLAGS) $(XCFLAGS) \
+		  $(LDFLAGS) $(XLDFLAGS) -avoid-version -module -rpath $(plgdir) -o
+RANLIB		= :
+
+XINCLUDES	= 
+OBJS		=  BitBltPlugin$o
+TARGET		= BitBltPlugin$a
+PLIBS		= 
+
+
+
+$(TARGET) : $(OBJS) Makefile
+	$(LINK) $(TARGET) $(OBJS) $(PLIBS)
+	$(RANLIB) $(TARGET)
+
+
+
+
+BitBltPlugin$o : /Users/antony/Development/Squeak/VM/Source/3.10-1/src/plugins/BitBltPlugin/BitBltPlugin.c
+	$(COMPILE) BitBltPlugin$o /Users/antony/Development/Squeak/VM/Source/3.10-1/src/plugins/BitBltPlugin/BitBltPlugin.c
+
+.force :

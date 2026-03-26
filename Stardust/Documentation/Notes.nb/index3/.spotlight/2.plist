@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>keywords</key>
+	<string></string>
+	<key>txt</key>
+	<string>Initial Setup Start with sq3.10.2-7179dev08.08.1 Universe Browser: Update list from network Universe Browser: Install Fonts/FreeType Plus 0.5 Universe Browser: Install Uncategorized Cryptography 0.3 File Browser: Install 2 bug fix change sets. Preferences: Load from disk Set Default Text Font to Lucida Grande 8pt Normal SM Package Loader: Update map from the net (cmd-click on a package) SM Package Loader: Load InstanceEncoder 9 Monticello Browser: Add Monticello/ as 'directory with subdirectories' repository This point is dev-starter.image Install StardustBase/StardustLAF/StardustCommando/StardustOB/MirrorImage Doit:
+LSDCommandSelector default.
+LSDSimpleMenuBarMorph default.
+OBSmartRootNode classPool at: #Instances put: OrderedCollection new.
+OBMorphicIcons initialize. </string>
+</dict>
+</plist>

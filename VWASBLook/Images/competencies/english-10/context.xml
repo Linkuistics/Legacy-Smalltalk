@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<group title="Secondary English - Fourth Year">
+  <group title="Enjoying World Literature">
+    <competency id="1"/>
+    <competency id="2"/>
+  </group>
+  <group title="Interpreting Visual-Verbal Relationships">
+    <competency id="3"/>
+    <competency id="4"/>
+  </group>
+  <group title="Improving Language Skills">
+    <competency id="5"/>
+    <competency id="6"/>
+  </group>
+  <group title="Suitability to Text Types">
+    <competency id="7"/>
+    <competency id="8"/>
+  </group>
+  <group title="Deriving and Conveying Information">
+    <competency id="9"/>
+    <competency id="10"/>
+  </group>
+  <group title="Using Communication Strategies">
+    <competency id="11"/>
+    <competency id="12"/>
+  </group>
+  <group title="Expressing Speech Acts and Functions">
+    <competency id="13"/>
+    <competency id="14"/>
+  </group>
+</group>

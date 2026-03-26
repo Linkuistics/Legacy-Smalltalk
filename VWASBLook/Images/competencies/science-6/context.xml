@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<group title="Elementary Science - Grade 6">
+  <group title="People">
+    <competency id="1"/>
+    <competency id="2"/>
+  </group>
+  <group title="Animals, Plants and Environment (interrelationships in the Ecosystem)">
+    <competency id="3"/>
+    <competency id="4"/>
+    <competency id="5"/>
+  </group>
+  <group title="Materials">
+    <competency id="6"/>
+    <competency id="7"/>
+    <competency id="8"/>
+  </group>
+  <group title="Energy">
+    <competency id="9"/>
+  </group>
+  <group title="Earth">
+    <competency id="10"/>
+    <competency id="11"/>
+    <competency id="12"/>
+    <competency id="13"/>
+  </group>
+  <group title="Beyond the Solar System">
+    <competency id="14"/>
+    <competency id="15"/>
+    <competency id="16"/>
+  </group>
+</group>

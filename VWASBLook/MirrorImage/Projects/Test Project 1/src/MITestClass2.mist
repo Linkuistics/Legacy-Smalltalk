@@ -1,0 +1,10 @@
+define class: #{MITestClass2} superclass: #{Object} is: [ :def |
+
+	def
+		
+		var: #myVar;
+		var: #otherVar2;
+
+	end.
+	
+]

@@ -1,0 +1,40 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/Mac%20OS/plugins/KedamaPlugin2/English.lproj
+http://squeakvm.org/svn/squeak
+
+
+
+2007-08-17T20:28:02.654551Z
+1750
+johnmci
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+InfoPlist.strings
+file
+
+
+
+
+2008-09-30T01:29:06.000000Z
+6527f4a5035f223dfb1fe91d4f2c94e9
+2007-08-17T20:28:02.654551Z
+1750
+johnmci
+

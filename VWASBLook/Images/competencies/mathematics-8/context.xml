@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<group title="Secondary Mathematics - Second Year - Intermediate Algebra">
+  <group title="Systems of Linear Equations and Inequalities">
+    <competency id="1"/>
+    <competency id="2"/>
+  </group>
+  <group title="Quadratic Equations">
+    <competency id="3"/>
+  </group>
+  <group title="Rational Algebraic Expressions">
+    <competency id="4"/>
+    <competency id="5"/>
+  </group>
+  <group title="Variation">
+    <competency id="6"/>
+  </group>
+  <group title="Integral Exponents">
+    <competency id="7"/>
+  </group>
+  <group title="Radical Expressions">
+    <competency id="8"/>
+    <competency id="9"/>
+  </group>
+  <group title="Patterns in Sequences — Arithmetic, Geometric and Others">
+    <competency id="10"/>
+    <competency id="11"/>
+    <competency id="12"/>
+  </group>
+</group>

@@ -1,0 +1,54 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/unix/vm-sound-Sun
+http://squeakvm.org/svn/squeak
+
+
+
+2008-04-28T19:04:11.862302Z
+1857
+piumarta
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+acinclude.m4
+file
+
+
+
+
+2008-09-30T01:30:18.000000Z
+6caac7d0945dd3ca14fdd96cad0baf83
+2003-08-07T02:44:58.000000Z
+620
+piumarta
+has-props
+
+sqUnixSoundSun.c
+file
+
+
+
+
+2008-09-30T01:30:18.000000Z
+277416346f11deeaf3e6b08b74aa04e8
+2008-04-28T19:04:11.862302Z
+1857
+piumarta
+has-props
+

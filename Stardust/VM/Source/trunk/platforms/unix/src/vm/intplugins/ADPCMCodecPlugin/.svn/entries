@@ -1,0 +1,40 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/unix/src/vm/intplugins/ADPCMCodecPlugin
+http://squeakvm.org/svn/squeak
+
+
+
+2008-05-09T18:29:19.940884Z
+1870
+piumarta
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+ADPCMCodecPlugin.c
+file
+
+
+
+
+2008-09-30T01:29:52.000000Z
+a6bc4f03015c98b1b7380a5f6cf0c767
+2008-05-09T18:29:19.940884Z
+1870
+piumarta
+

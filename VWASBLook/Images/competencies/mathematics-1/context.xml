@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<group title="Elementary Mathematics - Grade One">
+  <group title="Whole Numbers">
+    <competency id="1"/>
+    <competency id="2"/>
+    <competency id="3"/>
+  </group>
+  <group title="Addition of Whole Numbers">
+    <competency id="5"/>
+    <competency id="6"/>
+  </group>
+  <group title="Subtraction of Whole Numbers">
+    <competency id="7"/>
+    <competency id="8"/>
+  </group>
+  <group title="Rational Numbers">
+    <competency id="9"/>
+  </group>
+  <group title="Measurement">
+    <competency id="10"/>
+    <competency id="11"/>
+  </group>
+</group>

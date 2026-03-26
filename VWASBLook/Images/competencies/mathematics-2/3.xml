@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ul>
+  <li>Read and write money value through P100.
+							<ul><li>Read money in symbols through P100</li><li>Express money as pesos and centavos through P100</li><li>Compare values of the different denominations of coins and paper bills through P100 using the relation symbol</li></ul></li>
+</ul>

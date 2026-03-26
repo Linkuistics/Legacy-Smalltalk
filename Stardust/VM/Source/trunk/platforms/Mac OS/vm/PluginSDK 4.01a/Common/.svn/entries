@@ -1,0 +1,54 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/Mac%20OS/vm/PluginSDK%204.01a/Common
+http://squeakvm.org/svn/squeak
+
+
+
+2003-03-05T20:00:10.000000Z
+521
+johnmci
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+npmac.cpp
+file
+
+
+
+
+2008-09-30T01:29:23.000000Z
+310c7414344bf790d085134181a4ad3a
+2003-03-05T20:00:10.000000Z
+521
+johnmci
+has-props
+
+npwin.cpp
+file
+
+
+
+
+2008-09-30T01:29:23.000000Z
+1010c1bdd266ed27bd18c819665c9008
+2001-10-24T23:11:49.000000Z
+2
+rowledge
+has-props
+

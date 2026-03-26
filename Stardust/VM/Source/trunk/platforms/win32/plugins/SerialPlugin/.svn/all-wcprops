@@ -1,0 +1,11 @@
+K 25
+svn:wc:ra_dav:version-url
+V 67
+/svn/squeak/!svn/ver/342/trunk/platforms/win32/plugins/SerialPlugin
+END
+sqWin32SerialPort.c
+K 25
+svn:wc:ra_dav:version-url
+V 87
+/svn/squeak/!svn/ver/342/trunk/platforms/win32/plugins/SerialPlugin/sqWin32SerialPort.c
+END

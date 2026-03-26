@@ -1,0 +1,41 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/Cross/plugins/MIDIPlugin
+http://squeakvm.org/svn/squeak
+
+
+
+2001-10-24T23:11:49.000000Z
+2
+rowledge
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+MIDIPlugin.h
+file
+
+
+
+
+2008-09-30T01:30:28.000000Z
+6c79f50ceabdafa2b64d5f3e88201d8a
+2001-10-24T23:11:49.000000Z
+2
+rowledge
+has-props
+

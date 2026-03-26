@@ -1,0 +1,40 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/unix/plugins/LocalePlugin
+http://squeakvm.org/svn/squeak
+
+
+
+2007-07-17T09:23:22.153175Z
+1745
+piumarta
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+sqUnixLocale.c
+file
+
+
+
+
+2008-09-30T01:29:46.000000Z
+93ade5786ecbf625ce5cd5818e10b4b4
+2007-07-17T09:23:22.153175Z
+1745
+piumarta
+

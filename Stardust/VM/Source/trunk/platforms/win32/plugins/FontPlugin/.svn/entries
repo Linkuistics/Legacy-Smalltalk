@@ -1,0 +1,41 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/win32/plugins/FontPlugin
+http://squeakvm.org/svn/squeak
+
+
+
+2003-11-02T19:52:40.000000Z
+786
+andreasraab
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+sqWin32FontPlugin.c
+file
+
+
+
+
+2008-09-30T01:29:37.000000Z
+666743d29f651c10b5d08cdf909fb0fb
+2003-11-02T19:52:40.000000Z
+786
+andreasraab
+has-props
+

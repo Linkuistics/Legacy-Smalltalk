@@ -1,0 +1,34 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/Mac%20OS
+http://squeakvm.org/svn/squeak
+
+
+
+2008-09-04T13:07:15.589443Z
+1916
+johnmci
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+plugins
+dir
+
+vm
+dir
+

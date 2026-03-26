@@ -1,0 +1,41 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/Cross/plugins/InternetConfigPlugin
+http://squeakvm.org/svn/squeak
+
+
+
+2001-10-24T23:11:49.000000Z
+2
+rowledge
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+InternetConfigPlugin.h
+file
+
+
+
+
+2008-09-30T01:30:26.000000Z
+5c5a7a5f2c6b9e3523503ffb3b87bd95
+2001-10-24T23:11:49.000000Z
+2
+rowledge
+has-props
+

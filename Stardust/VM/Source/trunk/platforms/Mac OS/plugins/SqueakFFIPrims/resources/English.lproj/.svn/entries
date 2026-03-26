@@ -1,0 +1,41 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/Mac%20OS/plugins/SqueakFFIPrims/resources/English.lproj
+http://squeakvm.org/svn/squeak
+
+
+
+2002-02-01T07:03:03.000000Z
+178
+johnmci
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+InfoPlist.strings
+file
+
+
+
+
+2008-09-30T01:29:07.000000Z
+fe88fc41def49e9ae49b78aaa786943e
+2002-02-01T07:03:03.000000Z
+178
+johnmci
+has-props
+

@@ -1,0 +1,54 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/RiscOS/plugins/SocketPlugin
+http://squeakvm.org/svn/squeak
+
+
+
+2006-04-13T17:55:56.160352Z
+1442
+rowledge
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+sqRPCNetPlugin.c
+file
+
+
+
+
+2008-09-30T01:29:34.000000Z
+a3d4f0454037c63877aa9929cd042a02
+2006-04-13T17:55:56.160352Z
+1442
+rowledge
+has-props
+
+aio.h
+file
+
+
+
+
+2008-09-30T01:29:34.000000Z
+19d7cb813ac81c534ef1e3de316492d9
+2004-05-19T22:39:00.000000Z
+881
+rowledge
+has-props
+

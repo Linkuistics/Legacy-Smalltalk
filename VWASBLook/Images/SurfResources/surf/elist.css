@@ -1,0 +1,38 @@
+div.elist_content
+{
+	border: 1px solid #aaa;
+	padding: 0;
+	margin: 0;
+	background-color: white;
+	overflow-y: auto;
+	overflow-x: scroll;
+}
+
+div.elist_content table
+{
+	border-collapse: collapse;
+	margin: 0;
+}
+
+div.elist_content td
+{
+	line-height: 15px;
+	padding: 0 6px 0 6px;
+	cursor: pointer;
+	vertical-align: top;
+}
+
+div.elist_content tr.odd
+{
+	background-color: #EFF7FF;
+}
+
+div.elist_content tr.selected
+{
+	background-color: #B5D5FF;
+}
+
+div.elist_content td.index
+{
+	border-right: 1px dotted #aaa;
+}

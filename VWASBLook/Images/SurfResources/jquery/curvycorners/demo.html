@@ -1,0 +1,86 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
+<head>
+<title>curvyCorners Demo</title>
+<script type="text/JavaScript" src="../jquery.js"></script>
+<script type="text/JavaScript" src="compressed/jquery.curvycorners.js"></script>
+<style>
+a{ color: #ffffff; }
+
+.myBox
+{
+    margin: 0 auto;
+    border: 0px solid #ffffff;
+    color: #ffffff;
+    width: 60%;
+    padding: 20px;
+    text-align: left;
+    background-color: #ff0000;
+    border: 3px solid #ffffff;
+    /*
+    background-image: url(back_test2.jpg);
+    background-repeat: no-repeat;
+    */
+}
+
+html,body{
+    height: 100%;
+    text-align: center;
+  	 font-family: Verdana, Geneva, Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    margin: 0px;
+    background-image: url(grass.jpg);
+}
+
+</style>
+<script type="text/JavaScript">
+
+  $(document).ready(function(){
+      var settings = {
+          tl: { radius: 20 },
+          tr: { radius: 20 },
+          bl: { radius: 20 },
+          br: { radius: 20 },
+          antiAlias: true,
+          autoPad: true,
+          validTags: ["div"]
+      }
+      $(".myBox").curvy(settings);
+      // or 
+      // $(".myBox").curvy("20px");
+      // or 
+      // $(".myBox").curvy("20px top bottom");
+      // or 
+      // $(".myBox").curvy("20px tr tl br bl");
+  });
+  
+</script>
+</head>
+
+<body>
+
+    <br><br><br><br>
+
+    <div class="myBox">
+
+      <h2>curvyCorners for jQuery</h2>
+      <p>Copyright (c) 2006 Cameron Cooke<br />
+        Modified by Stefan Holmberg - for jquery usage<br />
+        Cleaned up and modified by Mac Chan</p>
+      <ul>
+        <li>pretty print and fix all errors reported by JSLint</li>
+        <li> include a 14k packed version<br />
+        </li>
+        <li>change method name from corner() to curvy() to avoid conflict with other plugin<br />
+        </li>
+        <li>options can be passed as object literal or string</li>
+      </ul>
+      <p><a href="../jquery.curvycorners.tar.gz">Download</a></p>
+      <p>Sampe usage </p>
+      <pre>$(document).ready(function(){<br />    var settings = {<br />        tl: { radius: 20 },<br />        tr: { radius: 20 },<br />        bl: { radius: 20 },<br />        br: { radius: 20 },<br />        antiAlias: true,<br />        autoPad: true,<br />        validTags: [&quot;div&quot;]<br />    };<br />    $(&quot;.myBox&quot;).curvy(settings);<br />    // or <br />    // $(&quot;.myBox&quot;).curvy(&quot;20px&quot;);<br />    // or <br />    // $(&quot;.myBox&quot;).curvy(&quot;20px top bottom&quot;);<br />    // or <br />    // $(&quot;.myBox&quot;).curvy(&quot;20px tr tl br bl&quot;);<br />});
+      </pre>
+    </div>
+
+
+</body>
+</html>

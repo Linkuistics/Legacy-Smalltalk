@@ -1,0 +1,40 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/win32/plugins/LocalePlugin
+http://squeakvm.org/svn/squeak
+
+
+
+2008-08-28T16:50:07.160825Z
+1912
+andreas
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+sqWin32Locale.c
+file
+
+
+
+
+2008-09-30T01:29:38.000000Z
+6a81a28739b2ae146cf7ccc987d94175
+2008-08-28T16:50:07.160825Z
+1912
+andreas
+

@@ -1,0 +1,103 @@
+/********************************************
+  Menu
+********************************************/
+
+div.page_menu
+{
+	background-color: #8CAEE7;
+	height: 18px;
+	border-bottom: 1px solid #68C;
+}
+
+div.page_menu ul
+{
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+div.page_menu > ul > li
+{
+	cursor: pointer;
+}
+
+div.page_menu > ul > li:hover
+{
+	background-color: #06E;
+	color: white;
+}
+
+div.page_menu > ul > li:hover > a
+{
+	color: white;
+}
+
+div.page_menu > ul > li:hover > a:hover
+{
+	border-bottom: 1px solid white;
+}
+
+div.page_menu > ul > li:first-child
+{
+	padding-left: 10px;
+}
+
+div.page_menu > ul > li li
+{
+	font-weight: bold;
+	color: black;
+}
+
+div.page_menu a
+{
+	font-weight: normal;
+}
+
+div.page_menu > ul > li
+{
+	float: left;
+	position: relative;
+	padding: 2px 8px 3px 8px;
+	z-index: 10;
+}
+
+div.page_menu > ul > li ul
+{
+	padding: 0px 8px 0px 0ex;
+}
+
+div.page_menu > ul > li > ul
+{
+	display: none;
+	background-color: #eee;
+	position: absolute;
+	left: -1px;
+	top: 18px;
+	padding-top: 2px;
+	padding-left: 10px;
+	border-top: 1px solid #68C;
+	border-bottom: 1px solid #aaa;
+	border-left: 1px solid #aaa;
+	border-right: 1px solid #aaa;
+}
+
+div.page_menu > ul > li > ul ul
+{
+	padding-left: 1em;
+}
+
+div.page_menu > ul > li li 
+{
+	white-space: nowrap;
+	padding: 0.5ex 1ex 0.5ex 0ex;
+}
+
+div.page_menu li:hover ul
+{
+	display: block;
+}
+
+div.page_menu ul li a:hover
+{
+	border-bottom: 1px solid black;
+}

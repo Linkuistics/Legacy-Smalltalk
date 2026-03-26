@@ -1,0 +1,54 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/unix/plugins/B3DAcceleratorPlugin/zzz
+http://squeakvm.org/svn/squeak
+
+
+
+2006-10-18T16:17:11.789374Z
+1571
+piumarta
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+sqUnixOpenGL.OSX
+file
+
+
+
+
+2008-09-30T01:29:42.000000Z
+ef6bb0347e1b3bfdd920097d872ba00f
+2006-10-18T16:17:11.789374Z
+1571
+piumarta
+has-props
+
+sqUnixOpenGL.X11
+file
+
+
+
+
+2008-09-30T01:29:42.000000Z
+a3e9aa289325b20697f1bfad99b905c1
+2003-08-07T02:44:58.000000Z
+620
+piumarta
+has-props
+

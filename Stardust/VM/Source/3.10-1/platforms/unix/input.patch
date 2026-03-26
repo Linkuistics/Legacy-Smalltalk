@@ -1,0 +1,1905 @@
+Index: platforms/unix/vm/sqUnixCharConv.c
+===================================================================
+--- platforms/unix/vm/sqUnixCharConv.c	(revision 1821)
++++ platforms/unix/vm/sqUnixCharConv.c	(working copy)
+@@ -142,33 +142,101 @@
+ 
+ typedef char ichar_t;
+ 
+-#ifdef __sun__
+-void *sqTextEncoding=	(void *)"mac";		/* xxxFIXME -> "ISO-8859-15" */ 
+-void *uxPathEncoding=	(void *)"iso5";
+-void *uxTextEncoding=	(void *)"iso5";
+-void *uxXWinEncoding=	(void *)"iso5";
+-void *uxUTF8Encoding=	(void *)"UTF-8";
+-#else
+-void *sqTextEncoding=	(void *)"MACINTOSH";	/* xxxFIXME -> "ISO-8859-15" */ 
+-void *uxPathEncoding=	(void *)"UTF-8";
+-void *uxTextEncoding=	(void *)"ISO-8859-15";
+-void *uxXWinEncoding=	(void *)"ISO-8859-1";
+-void *uxUTF8Encoding=	(void *)"UTF-8";
++static char macEncoding[]=     "MACINTOSH";
++static char utf8Encoding[]=    "UTF-8";
++static char iso1Encoding[]=    "ISO-8859-1";
++static char iso15Encoding[]=   "ISO-8859-15";
++
++static char *preDefinedEncodings[]=
++  {
++    macEncoding,
++    utf8Encoding,
++    iso1Encoding,
++    iso15Encoding
++  };
++
++void *localeEncoding=   NULL;
++void *sqTextEncoding=   (void *)macEncoding;
++void *uxTextEncoding=   (void *)iso15Encoding;
++void *uxPathEncoding=   (void *)utf8Encoding;
++void *uxUTF8Encoding=   (void *)utf8Encoding;
++void *uxXWinEncoding=   (void *)iso1Encoding;
++
++void freeEncoding(void *encoding)
++{
++  int i;
++  for(i= 0; i < sizeof(preDefinedEncodings)/sizeof(char *); ++i)
++    if (encoding == preDefinedEncodings[i])
++      return;
++  free(encoding);
++}
++
++void setNEncoding(void **encoding, char *rawName, int n)
++{
++  char *name= malloc((size_t) ((n + 1) * sizeof(char)));
++  int   i;
++
++  typedef struct
++  {
++    char *name;
++    char *encoding;
++  } alias;
++  static alias aliases[]=
++    {
++      {"UTF8",      utf8Encoding},
++      {"MACROMAN",  macEncoding},
++      {"MAC-ROMAN", macEncoding},
++    };
++  for (i= 0; i < n; ++i)
++    name[i]= toupper(rawName[i]);
++  name[n]= '\0';
++  if (*encoding && *encoding != localeEncoding)
++    freeEncoding(*encoding);
++  if (localeEncoding && !strcmp(name, localeEncoding))
++    {
++      *encoding= localeEncoding;
++      free(name);
++      return;
++    }
++  for(i= 0; i < sizeof(preDefinedEncodings)/sizeof(char *); ++i)
++    if (!strcmp(name, preDefinedEncodings[i]))
++      {
++	*encoding= preDefinedEncodings[i];
++	free(name);
++	return;
++      }
++  for (i= 0; i < sizeof(aliases)/sizeof(alias); ++i)
++    if(!strcmp(name, aliases[i].name))
++      {
++	*encoding= aliases[i].encoding;
++	free(name);
++	return;
++      }
++  *encoding= name;
++}
++
++void setLocaleEncoding(char *locale)
++{
++  int len= 0;
++  while (*locale)
++    {
++      if (*locale++ == '.')
++	{
++	  while (locale[len] && locale[len] != '@')
++	    len ++;
++	  setNEncoding(&localeEncoding, locale, len);
++	  sqTextEncoding= uxTextEncoding=
++	    uxPathEncoding= uxXWinEncoding= localeEncoding;
++	  return;
++	}
++    } 
++}
++
+ #endif
+ 
+ void setEncoding(void **encoding, char *rawName)
+ {
+-  char *name= strdup(rawName);	// teeny memory leak, but we don't care
+-  int   len= strlen(name);
+-  int   i;
+-#ifndef __sparc
+-  for (i= 0;  i < len;  ++i)
+-    name[i]= toupper(name[i]);
+-#endif
+-  if      (!strcmp(name, "MACROMAN"))  *encoding= "MACINTOSH";
+-  else if (!strcmp(name, "MAC-ROMAN")) *encoding= "MACINTOSH";
+-  else
+-    *encoding= (void *)name;
++  setNEncoding(encoding, rawName, strlen(rawName));
+ }
+ 
+ int convertChars(char *from, int fromLen, void *fromCode, char *to, int toLen, void *toCode, int norm, int term)
+@@ -267,24 +335,8 @@
+ }
+ 
+ 
+-#else /* !__MACH__ && !HAVE_LIBICONV */
+ 
+-void *sqTextEncoding= 0;
+-void *uxTextEncoding= 0;
+-void *uxPathEncoding= 0;
+-void *uxUTF8Encoding= 0;
+-void *uxXWinEncoding= 0;
+ 
+-void setEncoding(void **encoding, char *name) { }
+-
+-int convertChars(char *from, int fromLen, void *fromCode, char *to, int toLen, void *toCode, int norm, int term)
+-{
+-  return convertCopy(from, fromLen, to, toLen, term);
+-}
+-
+-#endif
+-
+-
+ static inline void sq2uxLines(char *string, int n)
+ {
+   while (n--)
+@@ -322,6 +374,7 @@
+ Convert(ux,sq, Path, uxPathEncoding, sqTextEncoding, 0, 0);
+ Convert(sq,ux, UTF8, sqTextEncoding, uxUTF8Encoding, 0, 1);
+ Convert(ux,sq, UTF8, uxUTF8Encoding, sqTextEncoding, 0, 1);
++Convert(ux,sq, XWin, uxXWinEncoding, sqTextEncoding, 0, 1);
+ 
+ #undef Convert
+ 
+Index: platforms/unix/vm/sqUnixCharConv.h
+===================================================================
+--- platforms/unix/vm/sqUnixCharConv.h	(revision 1821)
++++ platforms/unix/vm/sqUnixCharConv.h	(working copy)
+@@ -50,5 +50,10 @@
+ extern int ux2sqPath(char *from, int fromLen, char *to, int toLen, int term);
+ extern int sq2uxUTF8(char *from, int fromLen, char *to, int toLen, int term);
+ extern int ux2sqUTF8(char *from, int fromLen, char *to, int toLen, int term);
++extern void *localeEncoding;
++extern void freeEncoding(void *encoding);
++extern void setNEncoding(void **encoding, char *rawName, int n);
++extern void setLocaleEncoding(char *locale);
++extern int ux2sqXWin(char *from, int fromLen, char *to, int toLen, int term);
+ 
+ #endif /* __sqUnixCharConv_h */
+Index: platforms/unix/vm/sqUnixMain.c
+===================================================================
+--- platforms/unix/vm/sqUnixMain.c	(revision 1821)
++++ platforms/unix/vm/sqUnixMain.c	(working copy)
+@@ -938,9 +938,14 @@
+ }
+ 
+ 
++# include <locale.h>
+ static void vm_parseEnvironment(void)
+ {
+-  char *ev= 0;
++  char *ev= setlocale(LC_CTYPE, "");
++  if (ev)
++    setLocaleEncoding(ev);
++  else
++    fprintf(stderr, "setlocale() failed (check values of LC_CTYPE, LANG and LC_ALL)\n");
+ 
+   if (documentName)
+     strcpy(shortImageName, documentName);
+Index: platforms/unix/src/plugins.ext
+===================================================================
+--- platforms/unix/src/plugins.ext	(revision 1821)
++++ platforms/unix/src/plugins.ext	(working copy)
+@@ -1,2 +1,2 @@
+ # Automatically generated makefile include for external plugins
+-EXTERNAL_PLUGINS = B3DAcceleratorPlugin ClipboardExtendedPlugin DBusPlugin Squeak3D MIDIPlugin OggPlugin PseudoTTYPlugin UnixOSProcessPlugin UUIDPlugin VideoForLinuxPlugin XDisplayControlPlugin RomePlugin
++EXTERNAL_PLUGINS = B3DAcceleratorPlugin ClipboardExtendedPlugin DBusPlugin FileCopyPlugin ImmX11Plugin MIDIPlugin OggPlugin PseudoTTYPlugin RomePlugin UnixOSProcessPlugin UUIDPlugin XDisplayControlPlugin
+Index: platforms/unix/src/plugins/ImmX11Plugin/acinclude.m4
+===================================================================
+--- platforms/unix/src/plugins/ImmX11Plugin/acinclude.m4	(revision 0)
++++ platforms/unix/src/plugins/ImmX11Plugin/acinclude.m4	(revision 0)
+@@ -0,0 +1,16 @@
++# xicfont options.
++
++AC_ARG_ENABLE(xicfont-option,
++AC_HELP_STRING([--enable-xicfont-option],
++	[enable -xicfont option @<:@default=no@:>@]),
++AC_DEFINE(USE_XICFONT_OPTION, 1))
++
++AC_ARG_ENABLE(xicfont-resource,
++AC_HELP_STRING([--enable-xicfont-resource],
++	[read XResource for xicfont @<:@default=no@:>@]),
++AC_DEFINE(USE_XICFONT_RESOURCE, 1))
++
++AC_ARG_ENABLE(xicfont-default,
++AC_HELP_STRING([--enable-xicfont-default],
++	[read XDefault for xicfont @<:@default=no@:>@]),
++AC_DEFINE(USE_XICFONT_DEFAULT, 1))
+
+Property changes on: platforms/unix/src/plugins/ImmX11Plugin/acinclude.m4
+___________________________________________________________________
+Name: svn:executable
+   + *
+
+Index: platforms/unix/src/plugins/ImmX11Plugin/ImmX11Plugin.c
+===================================================================
+--- platforms/unix/src/plugins/ImmX11Plugin/ImmX11Plugin.c	(revision 0)
++++ platforms/unix/src/plugins/ImmX11Plugin/ImmX11Plugin.c	(revision 0)
+@@ -0,0 +1,551 @@
++/* Automatically generated from Squeak on an Array(17 March 2008 9:25:52 pm) */
++
++#include <math.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <time.h>
++
++/* Default EXPORT macro that does nothing (see comment in sq.h): */
++#define EXPORT(returnType) returnType
++
++/* Do not include the entire sq.h file but just those parts needed. */
++/*  The virtual machine proxy definition */
++#include "sqVirtualMachine.h"
++/* Configuration options */
++#include "sqConfig.h"
++/* Platform specific definitions */
++#include "sqPlatformSpecific.h"
++
++#define true 1
++#define false 0
++#define null 0  /* using 'null' because nil is predefined in Think C */
++#ifdef SQUEAK_BUILTIN_PLUGIN
++#undef EXPORT
++// was #undef EXPORT(returnType) but screws NorCroft cc
++#define EXPORT(returnType) static returnType
++#endif
++#include <locale.h>
++#include "sqUnixMain.h"
++#include "sqUnixCharConv.h"
++extern char *setLocale(char *, size_t);
++extern int setCompositionWindowPosition(int, int);
++extern int setCompostionFocus(int);
++
++#include "sqMemoryAccess.h"
++
++
++/*** Constants ***/
++
++/*** Function Prototypes ***/
++static VirtualMachine * getInterpreter(void);
++#pragma export on
++EXPORT(const char*) getModuleName(void);
++#pragma export off
++static sqInt halt(void);
++#pragma export on
++EXPORT(sqInt) initialiseModule(void);
++#pragma export off
++static sqInt msg(char * s);
++#pragma export on
++EXPORT(sqInt) primGetEncoding(void);
++EXPORT(sqInt) primGetLocale(void);
++EXPORT(sqInt) primGetLocaleEncoding(void);
++EXPORT(sqInt) primGetPathEnc(void);
++EXPORT(sqInt) primGetTextEnc(void);
++EXPORT(sqInt) primGetXWinEnc(void);
++EXPORT(sqInt) primIsTextEncUTF8(void);
++EXPORT(sqInt) primSetCompositionFocus(void);
++EXPORT(sqInt) primSetCompositionWindowPosition(void);
++EXPORT(sqInt) primSetEncoding(void);
++EXPORT(sqInt) primSetEncodingToLocale(void);
++EXPORT(sqInt) primSetLocale(void);
++EXPORT(sqInt) primSetLocaleEncoding(void);
++EXPORT(sqInt) primSetPathEnc(void);
++EXPORT(sqInt) primSetPathEncToLocale(void);
++EXPORT(sqInt) primSetTextEnc(void);
++EXPORT(sqInt) primSetTextEncToLocale(void);
++EXPORT(sqInt) primSetTextEncUTF8(void);
++EXPORT(sqInt) primSetXWinEnc(void);
++EXPORT(sqInt) primSetXWinEncToLocale(void);
++EXPORT(sqInt) setInterpreter(struct VirtualMachine* anInterpreter);
++EXPORT(sqInt) shutdownModule(void);
++#pragma export off
++static sqInt sqAssert(sqInt aBool);
++/*** Variables ***/
++
++#ifdef SQUEAK_BUILTIN_PLUGIN
++extern
++#endif
++struct VirtualMachine* interpreterProxy;
++static const char *moduleName =
++#ifdef SQUEAK_BUILTIN_PLUGIN
++	"ImmX11Plugin 17 March 2008 (i)"
++#else
++	"ImmX11Plugin 17 March 2008 (e)"
++#endif
++;
++
++
++
++/*	Note: This is coded so that plugins can be run from Squeak. */
++
++static VirtualMachine * getInterpreter(void) {
++	return interpreterProxy;
++}
++
++
++/*	Note: This is hardcoded so it can be run from Squeak.
++	The module name is used for validating a module *after*
++	it is loaded to check if it does really contain the module
++	we're thinking it contains. This is important! */
++
++EXPORT(const char*) getModuleName(void) {
++	return moduleName;
++}
++
++static sqInt halt(void) {
++	;
++}
++
++EXPORT(sqInt) initialiseModule(void) {
++	return 1;
++}
++
++static sqInt msg(char * s) {
++	fprintf(stderr, "\n%s: %s", moduleName, s);
++}
++
++EXPORT(sqInt) primGetEncoding(void) {
++	int len;
++	sqInt ret;
++	char * array;
++
++	len = strlen(sqTextEncoding);
++	ret = interpreterProxy->instantiateClassindexableSize(interpreterProxy->classString(), len);
++	array = ((char *) (interpreterProxy->firstIndexableField(ret)));
++	strncpy(array, (char *)sqTextEncoding, len);
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	interpreterProxy->popthenPush(1, ret);
++	return null;
++}
++
++EXPORT(sqInt) primGetLocale(void) {
++	int len;
++	char * locale;
++	sqInt ret;
++	char * array;
++
++	locale = setlocale(LC_CTYPE, "");
++	if (locale) {
++		len = strlen(locale);
++		ret = interpreterProxy->instantiateClassindexableSize(interpreterProxy->classString(), len);
++		array = ((char *) (interpreterProxy->firstIndexableField(ret)));
++		strncpy(array, (char *)locale, len);
++	} else {
++		ret = interpreterProxy->nilObject();
++	}
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	interpreterProxy->popthenPush(1, ret);
++	return null;
++}
++
++EXPORT(sqInt) primGetLocaleEncoding(void) {
++	int len;
++	sqInt ret;
++	char * array;
++
++	if ((int) localeEncoding) {
++		len = strlen(localeEncoding);
++		ret = interpreterProxy->instantiateClassindexableSize(interpreterProxy->classString(), len);
++		array = ((char *) (interpreterProxy->firstIndexableField(ret)));
++		strncpy(array, (char *)localeEncoding, len);
++	} else {
++		ret = interpreterProxy->nilObject();
++	}
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	interpreterProxy->popthenPush(1, ret);
++	return null;
++}
++
++EXPORT(sqInt) primGetPathEnc(void) {
++	int len;
++	sqInt ret;
++	char * array;
++
++	len = strlen(uxPathEncoding);
++	ret = interpreterProxy->instantiateClassindexableSize(interpreterProxy->classString(), len);
++	array = ((char *) (interpreterProxy->firstIndexableField(ret)));
++	strncpy(array, (char *)uxPathEncoding, len);
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	interpreterProxy->popthenPush(1, ret);
++	return null;
++}
++
++EXPORT(sqInt) primGetTextEnc(void) {
++	int len;
++	sqInt ret;
++	char * array;
++
++	len = strlen(uxTextEncoding);
++	ret = interpreterProxy->instantiateClassindexableSize(interpreterProxy->classString(), len);
++	array = ((char *) (interpreterProxy->firstIndexableField(ret)));
++	strncpy(array, (char *)uxTextEncoding, len);
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	interpreterProxy->popthenPush(1, ret);
++	return null;
++}
++
++EXPORT(sqInt) primGetXWinEnc(void) {
++	int len;
++	sqInt ret;
++	char * array;
++
++	len = strlen(uxXWinEncoding);
++	ret = interpreterProxy->instantiateClassindexableSize(interpreterProxy->classString(), len);
++	array = ((char *) (interpreterProxy->firstIndexableField(ret)));
++	strncpy(array, (char *)uxXWinEncoding, len);
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	interpreterProxy->popthenPush(1, ret);
++	return null;
++}
++
++EXPORT(sqInt) primIsTextEncUTF8(void) {
++	sqInt _return_value;
++
++	_return_value = ((textEncodingUTF8)? interpreterProxy->trueObject(): interpreterProxy->falseObject());
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	interpreterProxy->popthenPush(1, _return_value);
++	return null;
++}
++
++EXPORT(sqInt) primSetCompositionFocus(void) {
++	sqInt ret;
++	sqInt bool;
++	sqInt _return_value;
++
++	bool = interpreterProxy->booleanValueOf(interpreterProxy->stackValue(0));
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	ret = setCompositionFocus(bool);
++	if (ret == 0) {
++		interpreterProxy->primitiveFail();
++		return null;
++	}
++	_return_value = (ret? interpreterProxy->trueObject(): interpreterProxy->falseObject());
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	interpreterProxy->popthenPush(2, _return_value);
++	return null;
++}
++
++EXPORT(sqInt) primSetCompositionWindowPosition(void) {
++	sqInt ret;
++	sqInt x;
++	sqInt y;
++	sqInt _return_value;
++
++	x = interpreterProxy->stackIntegerValue(1);
++	y = interpreterProxy->stackIntegerValue(0);
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	ret = setCompositionWindowPosition(x, y);
++	if (ret == 0) {
++		interpreterProxy->primitiveFail();
++		return null;
++	}
++	_return_value = (ret? interpreterProxy->trueObject(): interpreterProxy->falseObject());
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	interpreterProxy->popthenPush(3, _return_value);
++	return null;
++}
++
++EXPORT(sqInt) primSetEncoding(void) {
++	size_t len;
++	char * name;
++	sqInt encoding;
++
++	encoding = interpreterProxy->stackValue(0);
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	len = interpreterProxy->stSizeOf(encoding);
++	name = ((char *) (interpreterProxy->firstIndexableField(encoding)));
++	setNEncoding(&sqTextEncoding, name, len);
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	interpreterProxy->popthenPush(2, encoding);
++	return null;
++}
++
++EXPORT(sqInt) primSetEncodingToLocale(void) {
++	sqInt ret;
++
++	if ((int) localeEncoding) {
++		sqTextEncoding = (void *)localeEncoding;
++		ret = interpreterProxy->trueObject();
++	} else {
++		ret = interpreterProxy->falseObject();
++	}
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	interpreterProxy->popthenPush(1, ret);
++	return null;
++}
++
++EXPORT(sqInt) primSetLocale(void) {
++	size_t len;
++	char * name;
++	sqInt ret;
++	char * array;
++	sqInt locale;
++	sqInt _return_value;
++
++	locale = interpreterProxy->stackValue(0);
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	len = interpreterProxy->stSizeOf(locale);
++	name = ((char *) (interpreterProxy->arrayValueOf(locale)));
++	name = setLocale(name, len);
++	if ((int) name) {
++		len = strlen(name);
++		ret = interpreterProxy->instantiateClassindexableSize(interpreterProxy->classString(), len);
++		array = ((char *) (interpreterProxy->firstIndexableField(ret)));
++		strncpy(array, (char *)name, len);
++		if (interpreterProxy->failed()) {
++			return null;
++		}
++		interpreterProxy->popthenPush(2, ret);
++		return null;
++	} else {
++		_return_value = interpreterProxy->nilObject();
++		if (interpreterProxy->failed()) {
++			return null;
++		}
++		interpreterProxy->popthenPush(2, _return_value);
++		return null;
++	}
++}
++
++EXPORT(sqInt) primSetLocaleEncoding(void) {
++	size_t len;
++	char * name;
++	sqInt encoding;
++
++	encoding = interpreterProxy->stackValue(0);
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	len = interpreterProxy->stSizeOf(encoding);
++	name = ((char *) (interpreterProxy->firstIndexableField(encoding)));
++	setNEncoding(&localeEncoding, name, len);
++	sqTextEncoding= uxTextEncoding= uxPathEncoding= uxXWinEncoding= localeEncoding;
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	interpreterProxy->popthenPush(2, encoding);
++	return null;
++}
++
++EXPORT(sqInt) primSetPathEnc(void) {
++	size_t len;
++	char * name;
++	sqInt encoding;
++
++	encoding = interpreterProxy->stackValue(0);
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	len = interpreterProxy->stSizeOf(encoding);
++	name = ((char *) (interpreterProxy->firstIndexableField(encoding)));
++	setNEncoding(&uxPathEncoding, name, len);
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	interpreterProxy->popthenPush(2, encoding);
++	return null;
++}
++
++EXPORT(sqInt) primSetPathEncToLocale(void) {
++	sqInt ret;
++
++	if ((int) localeEncoding) {
++		uxPathEncoding = (void *)localeEncoding;
++		ret = interpreterProxy->trueObject();
++	} else {
++		ret = interpreterProxy->falseObject();
++	}
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	interpreterProxy->popthenPush(1, ret);
++	return null;
++}
++
++EXPORT(sqInt) primSetTextEnc(void) {
++	size_t len;
++	char * name;
++	sqInt encoding;
++
++	encoding = interpreterProxy->stackValue(0);
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	len = interpreterProxy->stSizeOf(encoding);
++	name = ((char *) (interpreterProxy->firstIndexableField(encoding)));
++	setNEncoding(&uxTextEncoding, name, len);
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	interpreterProxy->popthenPush(2, encoding);
++	return null;
++}
++
++EXPORT(sqInt) primSetTextEncToLocale(void) {
++	sqInt ret;
++
++	if ((int) localeEncoding) {
++		uxTextEncoding = (void *)localeEncoding;
++		ret = interpreterProxy->trueObject();
++	} else {
++		ret = interpreterProxy->falseObject();
++	}
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	interpreterProxy->popthenPush(1, ret);
++	return null;
++}
++
++EXPORT(sqInt) primSetTextEncUTF8(void) {
++	sqInt bool;
++	sqInt _return_value;
++
++	bool = interpreterProxy->booleanValueOf(interpreterProxy->stackValue(0));
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	textEncodingUTF8 = bool;
++	_return_value = (bool? interpreterProxy->trueObject(): interpreterProxy->falseObject());
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	interpreterProxy->popthenPush(2, _return_value);
++	return null;
++}
++
++EXPORT(sqInt) primSetXWinEnc(void) {
++	size_t len;
++	char * name;
++	sqInt encoding;
++
++	encoding = interpreterProxy->stackValue(0);
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	len = interpreterProxy->stSizeOf(encoding);
++	name = ((char *) (interpreterProxy->firstIndexableField(encoding)));
++	setNEncoding(&uxXWinEncoding, name, len);
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	interpreterProxy->popthenPush(2, encoding);
++	return null;
++}
++
++EXPORT(sqInt) primSetXWinEncToLocale(void) {
++	sqInt ret;
++
++	if ((int) localeEncoding) {
++		uxXWinEncoding = (void *)localeEncoding;
++		ret = interpreterProxy->trueObject();
++	} else {
++		ret = interpreterProxy->falseObject();
++	}
++	if (interpreterProxy->failed()) {
++		return null;
++	}
++	interpreterProxy->popthenPush(1, ret);
++	return null;
++}
++
++
++/*	Note: This is coded so that is can be run from Squeak. */
++
++EXPORT(sqInt) setInterpreter(struct VirtualMachine* anInterpreter) {
++	sqInt ok;
++
++	interpreterProxy = anInterpreter;
++	ok = interpreterProxy->majorVersion() == VM_PROXY_MAJOR;
++	if (ok == 0) {
++		return 0;
++	}
++	ok = interpreterProxy->minorVersion() >= VM_PROXY_MINOR;
++	return ok;
++}
++
++EXPORT(sqInt) shutdownModule(void) {
++	return 1;
++}
++
++static sqInt sqAssert(sqInt aBool) {
++	/* missing DebugCode */;
++}
++
++
++#ifdef SQUEAK_BUILTIN_PLUGIN
++
++
++void* ImmX11Plugin_exports[][3] = {
++	{"ImmX11Plugin", "primSetTextEnc", (void*)primSetTextEnc},
++	{"ImmX11Plugin", "getModuleName", (void*)getModuleName},
++	{"ImmX11Plugin", "primSetEncoding", (void*)primSetEncoding},
++	{"ImmX11Plugin", "primSetCompositionWindowPosition", (void*)primSetCompositionWindowPosition},
++	{"ImmX11Plugin", "setInterpreter", (void*)setInterpreter},
++	{"ImmX11Plugin", "primSetPathEnc", (void*)primSetPathEnc},
++	{"ImmX11Plugin", "primGetEncoding", (void*)primGetEncoding},
++	{"ImmX11Plugin", "primSetLocale", (void*)primSetLocale},
++	{"ImmX11Plugin", "primSetXWinEncToLocale", (void*)primSetXWinEncToLocale},
++	{"ImmX11Plugin", "primGetXWinEnc", (void*)primGetXWinEnc},
++	{"ImmX11Plugin", "primSetLocaleEncoding", (void*)primSetLocaleEncoding},
++	{"ImmX11Plugin", "primIsTextEncUTF8", (void*)primIsTextEncUTF8},
++	{"ImmX11Plugin", "primSetTextEncToLocale", (void*)primSetTextEncToLocale},
++	{"ImmX11Plugin", "shutdownModule", (void*)shutdownModule},
++	{"ImmX11Plugin", "primGetLocaleEncoding", (void*)primGetLocaleEncoding},
++	{"ImmX11Plugin", "primSetTextEncUTF8", (void*)primSetTextEncUTF8},
++	{"ImmX11Plugin", "primSetEncodingToLocale", (void*)primSetEncodingToLocale},
++	{"ImmX11Plugin", "primSetCompositionFocus", (void*)primSetCompositionFocus},
++	{"ImmX11Plugin", "initialiseModule", (void*)initialiseModule},
++	{"ImmX11Plugin", "primSetPathEncToLocale", (void*)primSetPathEncToLocale},
++	{"ImmX11Plugin", "primGetPathEnc", (void*)primGetPathEnc},
++	{"ImmX11Plugin", "primSetXWinEnc", (void*)primSetXWinEnc},
++	{"ImmX11Plugin", "primGetLocale", (void*)primGetLocale},
++	{"ImmX11Plugin", "primGetTextEnc", (void*)primGetTextEnc},
++	{NULL, NULL, NULL}
++};
++
++
++#endif /* ifdef SQ_BUILTIN_PLUGIN */
++
+Index: platforms/unix/src/plugins.int
+===================================================================
+--- platforms/unix/src/plugins.int	(revision 1821)
++++ platforms/unix/src/plugins.int	(working copy)
+@@ -1,2 +1,2 @@
+ # Automatically generated makefile include for internal plugins
+-INTERNAL_PLUGINS = ADPCMCodecPlugin AsynchFilePlugin B2DPlugin BitBltPlugin BMPReadWriterPlugin CroquetPlugin ZipPlugin DropPlugin DSAPrims SqueakFFIPrims FFTPlugin FileCopyPlugin FilePlugin FloatArrayPlugin FloatMathPlugin GeniePlugin JoystickTabletPlugin JPEGReaderPlugin JPEGReadWriter2Plugin KedamaPlugin2 Klatt LargeIntegers LocalePlugin Matrix2x3Plugin MiscPrimitivePlugin RePlugin SecurityPlugin SerialPlugin SocketPlugin SoundCodecPrims SoundGenerationPlugin SoundPlugin StarSqueakPlugin SurfacePlugin
++INTERNAL_PLUGINS = ADPCMCodecPlugin AsynchFilePlugin Squeak3D B2DPlugin BitBltPlugin BMPReadWriterPlugin CroquetPlugin ZipPlugin DropPlugin DSAPrims SqueakFFIPrims FFTPlugin FilePlugin FloatArrayPlugin FloatMathPlugin GeniePlugin JoystickTabletPlugin JPEGReaderPlugin JPEGReadWriter2Plugin KedamaPlugin2 Klatt LargeIntegers LocalePlugin Matrix2x3Plugin MiscPrimitivePlugin RePlugin SecurityPlugin SerialPlugin SocketPlugin SoundCodecPrims SoundGenerationPlugin SoundPlugin StarSqueakPlugin SurfacePlugin
+Index: platforms/unix/vm-display-X11/sqUnixX11.c
+===================================================================
+--- platforms/unix/vm-display-X11/sqUnixX11.c	(revision 1821)
++++ platforms/unix/vm-display-X11/sqUnixX11.c	(working copy)
+@@ -74,6 +74,8 @@
+ #define SQ_FORM_FILENAME	"squeak-form.ppm"
+ #undef	FULL_UPDATE_ON_EXPOSE
+ 
++#undef	DEBUG_FOCUS
++#undef	DEBUG_XIM
+ #undef	DEBUG_CONV
+ #undef	DEBUG_EVENTS
+ #undef	DEBUG_SELECTIONS
+@@ -245,7 +247,55 @@
+ static int x2sqKeyInput(XKeyEvent *xevt, KeySym *symbolic);
+ 
+ static x2sqKey_t x2sqKey= x2sqKeyPlain;
++static int multi_key_pressed = 0;
++static KeySym multi_key_buffer = 0;
+ 
++// # define INIT_INPUT_WHEN_KEY_PRESSED
++// # define INIT_INPUT_WHEN_FOCUSED_IN
++// # define INIT_INPUT_WHEN_MAPPED
++
++// # define USE_XICFONT_OPTION
++// # define USE_XICFONT_RESOURCE
++// # define USE_XICFONT_DEFAULT
++
++# if defined(INIT_INPUT_WHEN_KEY_PRESSED)
++#  undef INIT_INPUT_WHEN_FOCUSED_IN
++#  undef INIT_INPUT_WHEN_MAPPED
++# elif defined(INIT_INPUT_WHEN_FOCUSED_IN)
++#  undef INIT_INPUT_WHEN_MAPPED
++# elif !defined(INIT_INPUT_WHEN_MAPPED)
++#  define INIT_INPUT_WHEN_MAPPED
++# endif
++
++# if defined(USE_XICFONT_RESOURCE)
++#  include <X11/Xresource.h>
++#  define xicFontResClass "XIC.FontSet"
++#  define xicFontResName  "xic.fontSet"
++# elif defined(USE_XICFONT_DEFAULT)
++#  define xicFontDefRes  "fontSet"
++# endif
++# define  xicDefaultFont  "-*-*-medium-r-normal--*"
++
++# if defined(USE_XICFONT_OPTION)
++static char    *inputFontStr= NULL;
++# endif
++static XFontSet inputFont= NULL;	
++static XIMStyle inputStyle;
++static XIC      inputContext= 0;
++static XPoint   inputSpot= {0, 0};
++
++static unsigned char  inputString[128];
++static unsigned char *inputBuf= inputString;
++static unsigned char *pendingKey= NULL;
++static int	      inputCount= 0;
++// static int	      inputSymbol= 0; 
++
++static void initInputI18n();
++# if !defined(INIT_INPUT_WHEN_KEY_PRESSED)
++static void initInputNone();
++static void (*initInput)()= initInputNone;
++# endif
++
+ #define inBrowser()	(-1 != browserPipes[0])
+ 
+ /* window states */
+@@ -281,12 +331,12 @@
+ 
+ /* we are interested in these events...
+  */
+-#define	EVENTMASK	ButtonPressMask | ButtonReleaseMask | \
+-			KeyPressMask | KeyReleaseMask | PointerMotionMask | \
+-			ExposureMask | VisibilityChangeMask
++#  define EVENTMASK   ButtonPressMask | ButtonReleaseMask | \
++                      KeyPressMask | KeyReleaseMask | PointerMotionMask | \
++                      ExposureMask | VisibilityChangeMask | FocusChangeMask
++                      // LeaveWindowMask | EnterWindowMask
++#  define WM_EVENTMASK  StructureNotifyMask | FocusChangeMask 
+ 
+-#define	WM_EVENTMASK	StructureNotifyMask
+-
+ /* largest X selection that we will attempt to handle (bytes) */
+ #define MAX_SELECTION_SIZE	100*1024
+ 
+@@ -670,19 +720,28 @@
+   else if (xaCompoundText == requestEv->target)
+     {
+       /* COMPOUND_TEXT is handled here for older clients that don't handle UTF-8 */
+-      int	    len=    strlen(stPrimarySelection);
+-      char	   *buf=    (char *)malloc(len * 3 + 1);
+-      XTextProperty textProperty;
+-      char	   *list[2];
++      XTextProperty  textProperty;
++      char          *list[]= {stPrimarySelection, NULL};
+ 
+-      list[0]= buf;
+-      list[1]= NULL;
++      if (localeEncoding == sqTextEncoding)
++	xError= XmbTextListToTextProperty(requestEv->display, list, 1,
++					  XCompoundTextStyle, &textProperty);
++#    if defined(X_HAVE_UTF8_STRING)
++      else if (uxUTF8Encoding == sqTextEncoding)
++	xError= Xutf8TextListToTextProperty(requestEv->display, list, 1,
++					    XCompoundTextStyle, &textProperty);
++#    endif
++      else
++	{
++	  int	len= strlen(stPrimarySelection);
++	  char *buf= (char *)malloc(len * 3 + 1);
+ 
+-      /* convert our locale text to CTEXT */
+-      sq2uxText(stPrimarySelection, len, buf, len * 3 + 1, 1);
+-      xError= XmbTextListToTextProperty(requestEv->display, list, 1,
+-                                        XCompoundTextStyle, &textProperty);
+-      free(buf);
++	  list[0]= buf;
++	  sq2uxText(stPrimarySelection, len, buf, len * 3 + 1, 1);
++	  xError= XmbTextListToTextProperty(requestEv->display, list, 1,
++					    XCompoundTextStyle, &textProperty);
++	  free(buf);
++	}
+ 
+       if (Success == xError)
+         {
+@@ -811,7 +870,7 @@
+   size_t bytes= 0;
+ 
+   /* request the selection */
+-  Atom target= textEncodingUTF8 ? xaUTF8String : XA_STRING;
++  Atom target= textEncodingUTF8 ? xaUTF8String : (localeEncoding ? xaCompoundText : XA_STRING);
+ 
+   data= getSelectionData(source, target, &bytes);
+ 
+@@ -823,6 +882,66 @@
+     {
+       if (textEncodingUTF8)
+ 	bytes= ux2sqUTF8(data, bytes, stPrimarySelection, bytes + 1, 1);
++      else if (localeEncoding)
++	{
++	  char        **strList= NULL;
++	  int           i, n, s= 0;
++	  XTextProperty textProperty;
++
++	  textProperty.encoding= xaCompoundText;
++	  textProperty.format=   8;
++	  textProperty.value=    data;
++	  textProperty.nitems=   bytes;
++# if defined(X_HAVE_UTF8_STRING)
++	  if (uxUTF8Encoding == sqTextEncoding)
++	    Xutf8TextPropertyToTextList(stDisplay, &textProperty,
++					&strList, &n);
++	  else
++# endif
++	    XmbTextPropertyToTextList(stDisplay, &textProperty,
++				      &strList, &n);
++	  for (i= 0; i < n; i ++)
++	    s+= strlen(strList[i]);
++	  if (s > bytes)
++	    {
++	      bytes= min(s, MAX_SELECTION_SIZE - 1);
++	      if (! allocateSelectionBuffer(bytes))
++		{
++#                if defined(DEBUG_SELECTIONS)
++		  fprintf(stderr, "no bytes\n");
++#                endif    
++		  goto nobytes;
++		}
++	    }
++# if defined(X_HAVE_UTF8_STRING)
++	  if (localeEncoding == sqTextEncoding ||
++	      uxUTF8Encoding == sqTextEncoding)
++#  if 0
++	    ; /* for alignment */
++#  endif
++# else
++	  if (localeEncoding == sqTextEncoding)
++# endif
++	    {
++	      strcpy(stPrimarySelection, strList[0]);
++	      for (i= 1; i < n; i ++)
++		strcat(stPrimarySelection, strList[i]);
++	    }
++	  else
++	    {
++	      char *to= stPrimarySelection;
++	      for (i= 0; i < n - 1; i ++)
++		{
++		  s= strlen(strList[i]);
++		  s= ux2sqText(strList[i], s, to, bytes, 0);
++		  bytes-= s; to+= s;
++		}
++	      s= strlen(strList[n - 1]);
++	      s= ux2sqText(strList[n - 1], s, to, bytes + 1, 1);
++	    }
++	  if (strList)
++	    XFreeStringList(strList);
++	}
+       else
+ 	bytes= ux2sqText(data, bytes, stPrimarySelection, bytes + 1, 1);
+       /* wrong type check was omitted */
+@@ -833,6 +952,7 @@
+       fprintf(stderr, "no bytes\n");
+ #     endif
+     }
++ nobytes:
+ #  if defined(DEBUG_SELECTIONS)
+   fprintf(stderr, "selection=");
+   dumpSelectionData(stPrimarySelection, bytes, 1);
+@@ -1239,61 +1359,466 @@
+   return charCode;
+ }
+ 
++char *setLocale(char *localeName, size_t len)
++{
++  char  name[len + 1];
++  char *locale;
++  if (inputContext)
++    {
++      XIM im= XIMOfIC(inputContext);
++      XDestroyIC(inputContext);
++      if (im) XCloseIM(im);
++    }
++  strncpy(name, localeName, len);
++  name[len] = '\0';
++  if ((locale= setlocale(LC_CTYPE, name)))
++    {
++      setLocaleEncoding(locale);
++      initInputI18n();
++      return locale;
++    }
++  else
++    {
++      if (localeEncoding)
++	{
++	  freeEncoding(localeEncoding);
++	  localeEncoding= NULL;
++	}
++      inputContext= 0;
++      x2sqKey= x2sqKeyPlain;
++      if (len)
++	fprintf(stderr, "setlocale() failed for %s\n", name);
++      else
++ 	fprintf(stderr, "setlocale() failed (check values of LC_CTYPE, LANG and LC_ALL)\n");
++      return NULL;
++    }
++}
+ 
+-static int x2sqKeyInput(XKeyEvent *xevt, KeySym *symbolic)
++int setCompositionFocus(int focus)
+ {
+-  static int initialised= 0;
+-  static XIM im= 0;
+-  static XIC ic= 0;
+-  static int lastKey= -1;
++  if (!inputContext)
++    return 0;
++  if (focus)
++    XSetICFocus(inputContext);
++  else
++    XUnsetICFocus(inputContext);
++  return 1;
++}
+ 
+-  if (!initialised)
++int setCompositionWindowPosition(int x, int y)
++{
++  int ret= 1;
++  inputSpot.x= x; inputSpot.y= y;
++  if (inputContext && (inputStyle & XIMPreeditPosition))
+     {
+-      initialised= 1;
+-      if (!setlocale(LC_CTYPE, ""))
++      XVaNestedList vlist= XVaCreateNestedList(0,
++					       XNSpotLocation, &inputSpot,
++					       NULL);
++#    if defined(DEBUG_XIM)
++      fprintf(stderr, "Set Preedit Spot %d %d\n", x, y);
++#    endif
++      if (XSetICValues(inputContext, XNPreeditAttributes, vlist, NULL))
+ 	{
+-	  fprintf(stderr, "setlocale() failed (check values of LC_CTYPE, LANG and LC_ALL)\n");
+-	  goto revertInput;
++	  fprintf(stderr, "Failed to Set Preedit Spot\n");
++	  ret= 0;
+ 	}
+-      if (!(im= XOpenIM(stDisplay, 0, 0, 0)))
++      XFree(vlist);
++    }
++  return ret;
++}
++
++static void setInputContextArea()
++{
++    XWindowAttributes wa;
++    XVaNestedList     vlist;
++    XRectangle        pa, sa, *rect;
++    if (!inputContext || (inputStyle & XIMPreeditPosition))
++      return;
++    if (inputStyle & XIMPreeditArea)
++      {
++	XGetWindowAttributes(stDisplay, stWindow, &wa);
++#      if defined(DEBUG_XIM)
++	fprintf(stderr, "window geometry %d %d %d %d %d\n",
++		wa.x, wa.y, wa.width, wa.height, wa.border_width);
++#      endif
++	wa.width-= wa.border_width * 2;
++	wa.height-= wa.border_width * 2;
++	vlist= XVaCreateNestedList(0, XNAreaNeeded, &rect, NULL);
++	if (XGetICValues(inputContext, XNPreeditAttributes, vlist, NULL))
++	  {
++	    fprintf(stderr, "Failed to Get Needed PreeditArea\n");
++	    pa.x= pa.y= pa.width= pa.height= 0;
++	  }
++	else
++	  {
++	    pa= *rect;
++#          if defined(DEBUG_XIM)
++	    fprintf(stderr, "PreeditArea needs %d %d %u %u\n",
++		    pa.x, pa.y, pa.width, pa.height);
++#          endif
++	  }
++	XFree(vlist);
++	if (inputStyle & XIMStatusArea)
++	  {
++	    static int minWidth= 0, minHeight= 0;
++	    static XFontSetExtents *extents= NULL;
++	    if (!extents) 
++	      {
++		extents= XExtentsOfFontSet(inputFont);
++		minWidth= extents->max_logical_extent.width * 3;
++		minHeight= extents->max_logical_extent.height
++		  - extents->max_logical_extent.y;
++	      }
++	    vlist= XVaCreateNestedList(0, XNAreaNeeded, &rect, NULL);
++	    if (XGetICValues(inputContext, XNStatusAttributes, vlist, NULL))
++	      {
++		fprintf(stderr, "Failed to Get Needed StatusArea\n");
++		sa.x= sa.y= sa.width= sa.height= 0;
++	      }
++	    else
++	      {
++		sa= *rect;
++#              if defined(DEBUG_XIM)
++		fprintf(stderr, "StatusArea needs %d %d %u %u\n",
++			sa.x, sa.y, sa.width, sa.height);
++#              endif
++	      }
++	    XFree(vlist);
++	    if (minHeight > sa.height)
++	      pa.height= sa.height= minHeight;
++	    if (minWidth > sa.width)
++	      sa.width= minWidth;
++	    wa.width-= sa.width;
++	    if (wa.width > pa.width)
++	      pa.width= wa.width;
++	    sa.x= wa.border_width;
++	    pa.x= sa.x + sa.width;
++	    sa.y= pa.y= wa.height + wa.border_width - sa.height;
++	    vlist= XVaCreateNestedList(0, XNArea, &sa, NULL);
++	    if (XSetICValues(inputContext, XNStatusAttributes, vlist, NULL))
++	      {
++		fprintf(stderr, "Failed to Set StatusArea %d %d %u %u\n",
++			sa.x, sa.y, sa.width, sa.height);
++	      }
++#          if defined(DEBUG_XIM)
++	    else
++	      {
++		XFree(vlist);
++		vlist= XVaCreateNestedList(0, XNArea, &rect, NULL);
++		XGetICValues(inputContext, XNStatusAttributes, vlist, NULL);
++		fprintf(stderr, "Setted StatusArea %d %d %u %u\n",
++			rect->x, rect->y, rect->width, rect->height);
++	      }
++#          endif
++	    XFree(vlist);
++	  }
++	else
++	  {
++	    pa.x= wa.border_width;
++	    pa.y= wa.border_width;
++	    if (wa.width > pa.width)
++	      pa.width= wa.width;
++	    if (wa.height > pa.height)
++	      pa.height= wa.height;
++	  }
++	vlist= XVaCreateNestedList(0, XNArea, &pa, NULL);
++	if (XSetICValues(inputContext, XNPreeditAttributes, vlist, NULL))
++	  {
++	    fprintf(stderr, "Failed to Set PreeditArea %d %d %u %u\n",
++		    pa.x, pa.y, pa.width, pa.height);
++	  }
++	XFree(vlist);
++    }
++}
++
++# if !defined(INIT_INPUT_WHEN_KEY_PRESSED)
++static void initInputNone()
++{
++  /* do nothing */
++}
++# endif
++
++static void initInputI18n()
++{
++  XIM im;
++# if !defined(INIT_INPUT_WHEN_KEY_PRESSED)
++  initInput= initInputNone;
++# endif
++  x2sqKey= x2sqKeyPlain;
++  if (XSupportsLocale() != True)
++    fprintf(stderr, "XSupportsLocale() failed.\n");
++  else if (!XSetLocaleModifiers(""))
++    fprintf(stderr, "XSetLocaleModifiers() failed.\n");
++  else if (!(im= XOpenIM(stDisplay, 0, 0, 0)))
++    fprintf(stderr, "XOpenIM() failed\n");
++  else
++    {
++      static const XIMStyle pstyle[]=
+ 	{
+-	  fprintf(stderr, "XOpenIM() failed\n");
+-	  goto revertInput;
+-	}
+-      else
++	  XIMPreeditPosition,
++	  XIMPreeditArea,
++	  XIMPreeditNothing,
++	  XIMPreeditNone
++	};
++      static const XIMStyle sstyle[]=
+ 	{
+-	  if (!(ic= XCreateIC(im, XNInputStyle, XIMPreeditNothing | XIMStatusNothing, XNClientWindow, stWindow, NULL)))
++	  XIMStatusArea,
++	  XIMStatusNothing,
++	  XIMStatusNone,
++	};
++      XIMStyles      *styles;
++      int             i, j, k;
++      XVaNestedList   vlist;
++# if defined(DEBUG_XIM)
++      static const char const *stylename[]=
++	{ "Position", "Area", "Nothing", "None" };
++      char *locale= XLocaleOfIM(im);
++      fprintf(stderr, "Locale of im is %s\n", locale); 
++# endif
++      XGetIMValues(im, XNQueryInputStyle, &styles, NULL);
++      for (i= 0; i < styles->count_styles; i ++)
++	for (j= 0; j < sizeof(pstyle)/sizeof(XIMStyle); j ++)
++	  for (k= 0; k < sizeof(pstyle)/sizeof(XIMStyle); k ++)
+ 	    {
+-	      fprintf(stderr, "XCreateIC() failed\n");
+-	      goto revertInput;
++	      inputStyle= (pstyle[j] | sstyle[k]);
++	      if (styles->supported_styles[i] == inputStyle)
++		goto foundStyle;
+ 	    }
+-	  else
++      fprintf(stderr, "Preffered XIMStyles are not Supported.\n");
++      return;
++
++    foundStyle:
++# if defined(DEBUG_XIM)
++      fprintf(stderr, "XIMStyle is Preedit%s and Status%s\n",
++		  stylename[j], stylename[k + 1]);
++# endif
++      if (!inputFont)
++	{
++	  char      **misscharset, *tmpstr;
++# if defined(USE_XICFONT_RESOURCE)
++	  XrmDatabase db;
++# endif
++# if !defined(USE_XICFONT_OPTION)
++#  if defined(USE_XICFONT_RESOURCE) || defined(USE_XICFONT_DEFAULT)
++	  char       *inputFontStr;
++#  else
++	  static char const *inputFontStr= xicDefaultFont;
++#  endif
++# else
++	  if (!inputFontStr)
++# endif
+ 	    {
+-	      unsigned int mask;
+-	      XWindowAttributes xwa;
+-	      XGetWindowAttributes(stDisplay, stWindow, &xwa);
+-	      XGetICValues(ic, XNFilterEvents, &mask, NULL);
+-	      mask |= xwa.your_event_mask;
+-	      XSelectInput(stDisplay, stWindow, mask);
++# if defined(USE_XICFONT_RESOURCE)
++	      static int rmInitialized= 0;
++
++	      inputFontStr= xicDefaultFont;
++
++	      if (!rmInitialized)
++		{
++		  XrmInitialize();
++		  rmInitialized= 1;
++		}
++	      if ((tmpstr= XResourceManagerString(stDisplay)))
++		{
++		  XrmValue val;
++		  char    *type;
++		  db= XrmGetStringDatabase(tmpstr);
++		  if (XrmGetResource(db,
++				     xResName  "." xicFontResName,
++				     xResClass "." xicFontResClass,
++				     &type, &val))
++		    inputFontStr= (char*)val.addr;
++		}
++# elif defined(USE_XICFONT_DEFAULT)
++	      inputFontStr= XGetDefault(stDisplay, xResName, xicFontDefRes);
++	      if (!inputFontStr)
++		inputFontStr= xicDefaultFont;
++# endif
+ 	    }
++	  inputFont= XCreateFontSet(stDisplay, inputFontStr,
++				    &misscharset, &k, &tmpstr);
++# if defined(USE_XICFONT_RESOURCE)
++	  /* if db is NULL, XrmDestroyDatabase returns immediatelly */
++	  XrmDestroyDatabase(db);
++# endif
++	  if (!inputFont)
++	    {
++	      fprintf(stderr, "XCreateFontSet() failed for \"%s\".",
++		      inputFontStr);
++	      /* XNFontSet is mandatory */
++	      return;
++	    }
+ 	}
++      vlist= XVaCreateNestedList(0,
++				 XNFontSet,       inputFont,
++				 XNSpotLocation, &inputSpot,
++				 NULL);
++      inputContext= XCreateIC(im,
++			      XNInputStyle,        inputStyle,
++			      XNClientWindow,      stWindow,
++			      XNFocusWindow,       stWindow,
++			      XNPreeditAttributes, vlist,
++			      XNStatusAttributes,  vlist,
++			      NULL);
++      XFree(vlist);
++      if (inputContext)
++	{
++	  unsigned int mask;
++	  XWindowAttributes xwa;
++	  XGetWindowAttributes(stDisplay, stWindow, &xwa);
++	  XGetICValues(inputContext, XNFilterEvents, &mask, NULL);
++	  XSelectInput(stDisplay, stWindow, mask | xwa.your_event_mask);
++# if defined(INIT_INPUT_WHEN_KEY_PRESSED)
++	  setInputContextArea();
++# endif
++	  x2sqKey= x2sqKeyInput;
++	}
++      else
++	fprintf(stderr, "XCreateIC() failed\n");
+     }
++}
+ 
++/*
++  -- lookupKeys --
++  Try to read keys into the given buffer <string> using function <lookup>,
++  if buffer-overflowed, allocate another buffer.
++  The return value is the buffer, that the caller must free
++  if <return> != <string>.
++*/
++
++static unsigned char *lookupKeys(int (*lookup)(XIC, XKeyPressedEvent*,
++					       char*, int,
++					       KeySym*, Status*),
++				 XKeyEvent *xevt,
++				 unsigned char *string, int size,
++				 int *count, KeySym *symbolic, Status *status)
++{
++  *count= lookup(inputContext, (XKeyPressedEvent *)xevt, string, size,
++		 symbolic, status);
++  if (*status == XBufferOverflow)
++    {
++      unsigned char *buf= (unsigned char*)malloc((size_t)(*count * sizeof(unsigned char)));
++      if (buf)
++	*count= lookup(inputContext, (XKeyPressedEvent *)xevt, buf, *count,
++		       symbolic, status);
++      else
++	fprintf(stderr, "lookupKeys: out of memory\n");
++      return buf;
++    }
++# if defined(DEBUG_XIM)
++  fprintf(stderr, "lookupKeys: '%s'\n", string);
++# endif 
++  return string;
++}
++
++/*
++  -- recordPendingKeys --
++  The return value is 1 if some keys are still pending.
++*/
++static int recordPendingKeys()
++{
++  if (inputCount > 0)
++    {
++      int i= iebOut - iebIn;
++      for (i= (i > 0 ? i : IEB_SIZE + i) / 4; i > 0; -- i)
++	{
++# if defined(DEBUG_XIM)
++	  fprintf(stderr, "%3d pending key %2d=0x%02x\n",
++		  inputCount, i, *pendingKey);
++# endif
++	  recordKeyboardEvent(*pendingKey, EventKeyDown, modifierState, 0);
++	  recordKeyboardEvent(*pendingKey, EventKeyChar, modifierState, 0);
++	  recordKeystroke(*pendingKey);  /* DEPRECATED */
++	  ++ pendingKey;
++	  if (-- inputCount == 0) break;
++	}
++      return 1;
++    }
++  /*
++    The inputBuf is allocated by the above lookupKeys.
++  */
++  if (inputBuf != inputString)
++    {
++      free(inputBuf);
++      inputBuf= inputString;
++    }
++  return 0;
++}
++
++static int xkeysym2ucs4(KeySym keysym);
++
++static int x2sqKeyInput(XKeyEvent *xevt, KeySym *symbolic)
++{
++  static int lastKey= -1;
++
++# if defined(INIT_INPUT_WHEN_KEY_PRESSED)
++  if (!inputContext)
++    {
++      initInputI18n();
++      if (!inputContext)
++	return x2sqKeyPlain(xevt, symbolic);
++    }
++# endif
++
+   if (KeyPress != xevt->type)
+     {
+       int key= lastKey;
+-      lastKey= -1;;
++      lastKey= -1;
+       return key;
+     }
+ 
+ #if defined(DEBUG_CONV)
+-  printf("keycode %u\n", xevt->keycode);
++  fprintf(stderr, "keycode %u\n", xevt->keycode);
+ #endif
+ 
+   {
+-    char string[128];	/* way too much */
+     Status status;
+-    int count= XmbLookupString(ic, (XKeyPressedEvent *)xevt, string, sizeof(string), symbolic, &status);
++    int i;
++    if (localeEncoding == sqTextEncoding)
++      {
++	if (!(inputBuf= lookupKeys(XmbLookupString, xevt,
++				   inputString, sizeof(inputString),
++				   &inputCount, symbolic, &status)))
++	  {
++	    return lastKey= -1;
++	  }
++      }
++# if defined(X_HAVE_UTF8_STRING)
++    else if (uxUTF8Encoding == sqTextEncoding)
++      {
++	if (!(inputBuf= lookupKeys(Xutf8LookupString, xevt,
++				   inputString, sizeof(inputString),
++				   &inputCount, symbolic, &status))) {
++	  return lastKey= -1;
++	}
++      }
++# endif
++    else
++      {
++	unsigned char  aStr[128], *aBuf;
++	if (!(aBuf= lookupKeys(XmbLookupString, xevt, aStr, sizeof(aStr),
++			       &inputCount, symbolic, &status))) {
++	  fprintf(stderr, "status xmb2: %d\n", status);
++
++	  return lastKey= -1;
++	}
++	if (inputCount > sizeof(inputString))
++	  {
++	    inputBuf= (unsigned char *) malloc((size_t) (inputCount * sizeof(unsigned char)));
++	    if (!inputBuf)
++	      {
++		 fprintf(stderr, "x2sqKeyPlain: out of memory\n");
++		 if (aStr != aBuf)
++		   free(aBuf);
++		 return lastKey= -1;
++	      }
++	  }
++	else
++	  inputBuf= inputString;
++	inputCount= ux2sqXWin(aBuf, inputCount, inputBuf, inputCount, 0);
++	if (aStr != aBuf)
++	  free(aBuf);
++      }
+     switch (status)
+       {
+       case XLookupNone:		/* still composing */
+@@ -1304,26 +1829,61 @@
+ 
+       case XLookupChars:
+ #	 if defined(DEBUG_CONV)
+-	fprintf(stderr, "x2sqKey XLookupChars count %d\n", count);
++	fprintf(stderr, "x2sqKey XLookupChars count %d\n", inputCount);
+ #	 endif
+       case XLookupBoth:
+ #	 if defined(DEBUG_CONV)
+-	fprintf(stderr, "x2sqKey XLookupBoth count %d\n", count);
++	fprintf(stderr, "x2sqKey XLookupBoth count %d\n", inputCount);
+ #	 endif
+-	lastKey= (count ? recode(string[0]) : -1);
+-#	 if defined(DEBUG_CONV)
+-	fprintf(stderr, "x2sqKey == %d\n", lastKey);
+-#	 endif
+-	return lastKey;
++	if (inputCount == 0)
++	  return lastKey= -1;
++	else if (inputCount == 1)
++	  {
++	    inputCount= 0;
++	    return lastKey= recode(inputBuf[0]);
++	  }
++	else
++	  {
++#      if defined(DEBUG_XIM)
++	    int inputSymbol= xkeysym2ucs4(*symbolic);
++	    fprintf(stderr, "x2sqKey string '%s' count %d\n",
++		    inputBuf, inputCount);	
++	    fprintf(stderr, "x2sqKey symbol 0x%08x => 0x%08x\n",
++		    *symbolic, inputSymbol);
++#      endif
++	    /* record the key events here */
++	    pendingKey= inputBuf;
++	    recordPendingKeys();
+ 
++#      if 1
++	    /* I wonder which is more appropriate for lastKey */
++	    lastKey= (inputCount == 1 ? inputBuf[0] : -1);
++#      else
++	    lastKey= (inputCount ? inputBuf[0] : -1);
++	    /* or */
++	    lastKey= (inputCount > 0 ? inputBuf[inputCount - 1] : -1);
++#      endif
++	
++	    return -1; /* we've already recorded the key events */
++	  }
++
+       case XLookupKeySym:
+ #	 if defined(DEBUG_CONV)
+ 	fprintf(stderr, "x2sqKey XLookupKeySym\n");
+ #	 endif
+ 	{
++	  if (*symbolic == XK_Multi_key) {
++	    multi_key_pressed= 1;
++	    multi_key_buffer = 0;
++#ifdef DEBUG_CONV
++	    fprintf(stderr, "multi_key was pressed\n");
++#endif
++	    return -1;
++	  }
++	  
+ 	  int charCode= translateCode(*symbolic);
+ #	   if defined(DEBUG_CONV)
+-	  printf("SYM %d -> %d\n", symbolic, charCode);
++	  printf("SYM %x -> %d\n", *symbolic, charCode);
+ #	   endif
+ 	  if (charCode < 0)
+ 	    return -1;	/* unknown key */
+@@ -1338,13 +1898,8 @@
+       }
+     return lastKey= -1;
+   }
+-
+- revertInput:
+-  x2sqKey= x2sqKeyPlain;
+-  return x2sqKey(xevt, symbolic);
+ }
+ 
+-
+ static int x2sqKeyPlain(XKeyEvent *xevt, KeySym *symbolic)
+ {
+   unsigned char buf[32];
+@@ -1830,6 +2385,47 @@
+     modifierState= x2sqModifier(evt.state);		\
+   }
+ 
++#if defined(DEBUG_FOCUS)
++  if (evt->type != EnterNotify && evt->type != LeaveNotify
++      && evt->type != MotionNotify)
++    {
++      static char *eventName[]=
++	{
++	  "KeyPress", "KeyRelease", "ButtonPress", "ButtonRelease",
++	  "MotionNotify", "EnterNotify", "LeaveNotify", "FocusIn",
++	  "FocusOut", "KeymapNotify", "Expose", "GraphicsExpose",
++	  "NoExpose", "VisibilityNotify", "CreateNotify", "DestroyNotify",
++	  "UnmapNotify", "MapNotify", "MapRequest", "ReparentNotify",
++	  "ConfigureNotify", "ConfigureRequest", "GravityNotify",
++	  "ResizeRequest", "CirculateNotify", "CirculateRequest",
++	  "PropertyNotify", "SelectionClear", "SelectionRequest",
++	  "SelectionNotify", "ColormapNotify", "ClientMessage",
++	  "MappingNotify", "LASTEvent",
++	};
++      static char *modeName[]=
++	{
++	  "Normal", "Grab", "Ungrab", "WhileGrabbed",
++	};
++      static char *detailName[]=
++	{
++	  "Ancestor", "Virtual", "Inferior", "Nonlinear", "NonlinearVirtual",
++	  "Pointer", "PointerRoot", "DetailNone",
++	};
++      fprintf(stderr, eventName[evt->type-2]);
++      if (evt->xany.window == stParent)
++	fprintf(stderr, " window=stParent");
++      else if (evt->xany.window ==  stWindow)
++	fprintf(stderr, " window=stWindow");
++      else
++	fprintf(stderr, " window=%x", evt->xany.window);
++      if (evt->type == FocusIn || evt->type == FocusOut)
++	fprintf(stderr, " mode=Notify%s detail=Notify%s\n",
++		modeName[evt->xfocus.mode],
++		detailName[evt->xfocus.detail]);
++      else
++	fprintf(stderr, "\n");
++    }
++#endif
+   if (True == XFilterEvent(evt, 0))
+     return;
+ 
+@@ -1840,6 +2436,51 @@
+       recordMouseEvent();
+       break;
+ 
++    case FocusIn:
++      if (evt->xfocus.mode == NotifyNormal)
++	{
++	  switch (evt->xfocus.detail)
++	    {
++	    case NotifyNonlinear:
++	    case NotifyInferior:
++	      XSetInputFocus(stDisplay, stWindow, RevertToNone, CurrentTime);
++	      break;
++	    case NotifyAncestor:
++# if defined(INIT_INPUT_WHEN_FOCUSED_IN)
++	      initInput();
++# endif
++	      if (inputContext)
++		{
++		  setInputContextArea();
++		  XSetICFocus(inputContext);
++		}
++	      break;
++	    }
++	}
++      break;
++    case FocusOut:
++      if (inputContext
++	  && evt->xfocus.mode == NotifyNormal
++	  && evt->xfocus.detail == NotifyNonlinear)
++	XUnsetICFocus(inputContext);
++      break;
++# if 0
++    case EnterNotify:
++      if (inputContext
++	  && evt->xcrossing.focus
++	  && !(inputStyle & XIMPreeditPosition))
++	{
++	  setInputContextArea();
++	  XSetICFocus(inputContext);
++	}
++      break;
++    case LeaveNotify:
++      if (inputContext
++	  && evt->xcrossing.focus
++	  && !(inputStyle & XIMPreeditPosition))
++	XUnsetICFocus(inputContext);
++      break;
++# endif
+     case ButtonPress:
+       noteEventState(evt->xbutton);
+       switch (evt->xbutton.button)
+@@ -1885,12 +2526,78 @@
+ 	KeySym symbolic;
+ 	int keyCode= x2sqKey(&evt->xkey, &symbolic);
+ 	int ucs4= xkeysym2ucs4(symbolic);
+-	if (keyCode >= 0)
++#ifdef DEBUG_CONV
++	fprintf(stderr, "keyCode, ucs4: %d, %d\n", keyCode, ucs4);
++	fprintf(stderr, "pressed, buffer: %d, %x\n", multi_key_pressed, multi_key_buffer);
++#endif
++	if (multi_key_pressed && multi_key_buffer == 0) {
++#define key_case(sym, code) \
++	case sym: \
++	  multi_key_buffer= (code); keyCode= -1; ucs4= -1; break;
++
++	  switch (ucs4) {
++	    key_case(0x60, 0x0300); //grave
++	    key_case(0x27, 0x0301); //apostrophe
++	    key_case(0x5e, 0x0302); // circumflex
++	    key_case(0x7e, 0x0303); // tilde
++	    key_case(0x22, 0x0308); // double quote
++	    key_case(0x61, 0x030a); // a
++	  }
++#undef key_case
++	} else {
++#define dead_key_case(sym, code, orig) \
++	case sym: \
++	  if (multi_key_buffer == code) { \
++	    multi_key_buffer = 0; keyCode = orig; ucs4 = orig;} else {	\
++	    multi_key_buffer= (code); keyCode= -1; ucs4= -1;} break;
++
++	  switch (symbolic) {
++	    dead_key_case(XK_dead_grave, 0x0300, 0x60);
++	    dead_key_case(XK_dead_acute, 0x0301, 0x27);
++	    dead_key_case(XK_dead_circumflex, 0x0302, 0x5e);
++	    dead_key_case(XK_dead_tilde, 0x0303, 0x7e);
++	    dead_key_case(XK_dead_macron, 0x0304, 0x0304);
++	    dead_key_case(XK_dead_abovedot, 0x0307, 0x0307);
++	    dead_key_case(XK_dead_diaeresis, 0x0308, 0x0308);
++	    dead_key_case(XK_dead_abovering, 0x030A, 0x030A);
++	    dead_key_case(XK_dead_doubleacute, 0x030B, 0x030B);
++	    dead_key_case(XK_dead_caron, 0x030C, 0x030C);
++	    dead_key_case(XK_dead_cedilla, 0x0327, 0x0327);
++	    dead_key_case(XK_dead_ogonek, 0x0328, 0x0328);
++	    dead_key_case(XK_dead_iota, 0x0345, 0x0345);
++	    dead_key_case(XK_dead_voiced_sound, 0x3099, 0x3099);
++	    dead_key_case(XK_dead_semivoiced_sound, 0x309a, 0x309a);
++	    dead_key_case(XK_dead_belowdot, 0x0323, 0x0323);
++	    dead_key_case(XK_dead_hook, 0x0309, 0x0309);
++	    dead_key_case(XK_dead_horn, 0x031b, 0x031b);
++	  }
++
++	  if (symbolic != XK_Multi_key) {
++	    multi_key_pressed= 0; 
++#ifdef DEBUG_CONV
++	    fprintf(stderr, "multi_key reset\n");
++#endif
++	  }
++	}
++
++#ifdef DEBUG_CONV
++	fprintf(stderr, "keyCode, ucs4, multi_key_buffer: %d, %d, %x\n", keyCode, ucs4, multi_key_buffer);
++#endif
++	if (keyCode >= 0) {
+ 	  recordKeystroke(keyCode);			/* DEPRECATED */
++	  if (multi_key_buffer != 0) {
++	    recordKeystroke(multi_key_buffer);
++	  }
++	}
+ 	if ((keyCode >= 0) || (ucs4 > 0))
+ 	  {
+ 	    recordKeyboardEvent(keyCode, EventKeyDown, modifierState, ucs4);
+ 	    recordKeyboardEvent(keyCode, EventKeyChar, modifierState, ucs4);
++	    if (multi_key_buffer != 0) {
++	      recordKeyboardEvent(multi_key_buffer, EventKeyDown, modifierState, multi_key_buffer);
++	      recordKeyboardEvent(multi_key_buffer, EventKeyChar, modifierState, multi_key_buffer);
++	      multi_key_buffer = 0;
++	    }
+ 	  }
+       }
+       break;
+@@ -1983,6 +2690,9 @@
+       getMousePosition();
+       noteWindowChange();
+       fullDisplayUpdate();
++#if defined(INIT_INPUT_WHEN_MAPPED)
++      initInput();
++#endif
+       break;
+ 
+     case UnmapNotify:
+@@ -2031,6 +2741,8 @@
+ 
+ int handleEvents(void)
+ {
++  if (recordPendingKeys())
++    return 0;
+   if (!isConnectedToXServer || !XPending(stDisplay))
+     return !iebEmptyP();
+ 
+@@ -3164,6 +3876,7 @@
+ #	 else
+ 	  XResizeWindow(stDisplay, stParent, winW, winH);
+ #	 endif
++	  XSetInputFocus(stDisplay, stWindow, RevertToPointerRoot, CurrentTime);
+ 	  XSynchronize(stDisplay, False);
+ 	  windowState= WIN_CHANGED;
+ 	}
+@@ -4582,6 +5295,8 @@
+   stXfd= -1;		/* X connection file descriptor         */
+   stParent= null;
+   stWindow= null;       /* Squeak window                        */
++  inputContext= 0;
++  inputFont= NULL;
+   isConnectedToXServer= 0;
+   return 0;
+ }
+@@ -4596,6 +5311,14 @@
+       XDestroyWindow(stDisplay, stWindow);
+       if (browserWindow == 0)
+ 	XDestroyWindow(stDisplay, stParent);
++      if (inputContext)
++        {
++	  XIM im= XIMOfIC(inputContext);
++	  XDestroyIC(inputContext);
++	  if (im) XCloseIM(im);
++	}
++      if (inputFont)
++	XFreeFontSet(stDisplay, inputFont);
+       XCloseDisplay(stDisplay);
+     }
+   forgetXDisplay();
+@@ -4931,6 +5654,9 @@
+ #if (USE_X11_GLX)
+   printf("  -glxdebug <n>         set GLX debug verbosity level to <n>\n");
+ #endif
++#if defined(USE_XICFONT_OPTION)
++  printf("  -xicfont <fs>         use Font Set<fs> for the Input Context\n");
++#endif
+ }
+ 
+ static void display_printUsageNotes(void)
+@@ -4944,12 +5670,26 @@
+ {
+   char *ev= 0;
+ 
++  if (localeEncoding)
++# if defined (INIT_INPUT_WHEN_KEY_PRESSED)
++    x2sqKey= x2sqKeyInput;
++# else
++    initInput= initInputI18n;
++# endif
+   if (getenv("LC_CTYPE") || getenv("LC_ALL"))
++#if !defined (INIT_INPUT_WHEN_KEY_PRESSED)
++    initInput= initInputI18n;
++#else
+     x2sqKey= x2sqKeyInput;
++#endif
+ 
+   if (getenv("SQUEAK_LAZY"))		sleepWhenUnmapped= 1;
+   if (getenv("SQUEAK_SPY"))		withSpy= 1;
++#if !defined (INIT_INPUT_WHEN_KEY_PRESSED)
++  if (getenv("SQUEAK_NOINTL"))		initInput= initInputNone;
++#else
+   if (getenv("SQUEAK_NOINTL"))		x2sqKey= x2sqKeyPlain;
++#endif
+   if (getenv("SQUEAK_NOTITLE"))		noTitle= 1;
+   if (getenv("SQUEAK_NOXDND"))		useXdnd= 0;
+   if (getenv("SQUEAK_FULLSCREEN"))	fullScreen= 1;
+@@ -4982,7 +5722,11 @@
+   else if (!strcmp(arg, "-swapbtn"))	swapBtn= 1;
+   else if (!strcmp(arg, "-fullscreen"))	fullScreen= 1;
+   else if (!strcmp(arg, "-iconic"))	iconified= 1;
++#if !defined (INIT_INPUT_WHEN_KEY_PRESSED)
++  else if (!strcmp(arg, "-nointl"))	initInput= initInputNone;
++#else
+   else if (!strcmp(arg, "-nointl"))	x2sqKey= x2sqKeyPlain;
++#endif
+   else if (!strcmp(arg, "-noxdnd"))	useXdnd= 0;
+   else if (argv[1])	/* option requires an argument */
+     {
+@@ -4994,6 +5738,9 @@
+       else if (!strcmp(arg, "-sugarBundleId")) sugarBundleId= argv[1];
+       else if (!strcmp(arg, "-sugarActivityId")) sugarActivityId= argv[1];
+ #endif
++#if defined(USE_XICFONT_OPTION)
++      else if (!strcmp(arg, "-xicfont")) inputFontStr= argv[1];  
++#endif
+       else if (!strcmp(arg, "-browserWindow"))
+ 	{
+ 	  sscanf(argv[1], "%lu", (unsigned long *)&browserWindow);
+Index: platforms/unix/config/config.h.in
+===================================================================
+--- platforms/unix/config/config.h.in	(revision 1821)
++++ platforms/unix/config/config.h.in	(working copy)
+@@ -45,6 +45,10 @@
+ #undef	USE_QUARTZ_CGL
+ #undef	USE_RFB
+ 
++#undef  USE_XICFONT_OPTION
++#undef  USE_XICFONT_RESOURCE
++#undef  USE_XICFONT_DEFAULT
++
+ /* libraries */
+ 
+ #undef	HAVE_LIBX11
+Index: autogen.sh
+===================================================================
+--- autogen.sh	(revision 1821)
++++ autogen.sh	(working copy)
+@@ -1,7 +1,7 @@
+ #!/bin/sh
+ 
+ [ ! -d bld ] && mkdir bld
+-(cd bld && CPPFLAGS=-DSUGAR ../platforms/unix/config/configure --without-gl "$@")
++(cd bld && CPPFLAGS="-DSUGAR" ../platforms/unix/config/configure --without-gl "$@")
+ 
+ cat > Makefile <<EOF
+ default:

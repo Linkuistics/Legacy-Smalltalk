@@ -1,0 +1,31 @@
+body, td
+{
+	background-color: #8CAEE7;
+}
+
+div.page_body table
+{
+	margin: 2em auto 0 auto;
+}
+
+div.page_body td
+{
+	padding: 0 0 7px 1ex;
+}
+
+div.page_body div.error
+{
+	text-align: center;
+	padding-bottom: 10px;
+	height: 1em;
+}
+
+div.page_banner
+{
+	border-bottom: 0;
+}
+
+div.page_body div.button
+{
+	float: right;
+}

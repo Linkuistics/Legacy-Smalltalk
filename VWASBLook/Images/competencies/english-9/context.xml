@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<group title="Secondary English - Third Year">
+  <group title="Understanding and Appreciation of Text Types">
+    <competency id="1"/>
+    <competency id="2"/>
+  </group>
+  <group title="Organizing Information and Ideas">
+    <competency id="3"/>
+    <competency id="4"/>
+  </group>
+  <group title="Communicative Situations">
+    <competency id="5"/>
+    <competency id="6"/>
+  </group>
+  <group title="Literary Expressions">
+    <competency id="7"/>
+    <competency id="8"/>
+  </group>
+  <group title="Varied Views">
+    <competency id="9"/>
+    <competency id="10"/>
+  </group>
+  <group title="Attitudes and Values">
+    <competency id="11"/>
+  </group>
+  <group title="Understanding People and Society">
+    <competency id="12"/>
+    <competency id="13"/>
+  </group>
+</group>

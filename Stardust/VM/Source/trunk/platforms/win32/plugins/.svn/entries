@@ -1,0 +1,88 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/win32/plugins
+http://squeakvm.org/svn/squeak
+
+
+
+2008-08-28T16:50:07.160825Z
+1912
+andreas
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+JPEGReadWriter2Plugin
+dir
+
+RomePlugin
+dir
+
+DropPlugin
+dir
+
+HostWindowPlugin
+dir
+
+UUIDPlugin
+dir
+
+FontPlugin
+dir
+
+SecurityPlugin
+dir
+
+SqueakFFIPrims
+dir
+
+Mpeg3Plugin
+dir
+
+B3DAcceleratorPlugin
+dir
+
+FilePlugin
+dir
+
+FloatMathPlugin
+dir
+
+SerialPlugin
+dir
+
+CroquetPlugin
+dir
+
+MIDIPlugin
+dir
+
+AsynchFilePlugin
+dir
+
+SocketPlugin
+dir
+
+SoundPlugin
+dir
+
+JoystickTabletPlugin
+dir
+
+LocalePlugin
+dir
+

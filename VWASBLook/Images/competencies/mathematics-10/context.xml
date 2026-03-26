@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<group title="Secondary Mathematics - Fourth Year Advanced Algebra, Trigonometry and Statistics">
+  <group title="Functions">
+    <competency id="1"/>
+  </group>
+  <group title="Linear Functions">
+    <competency id="2"/>
+  </group>
+  <group title="Quadratic Functions">
+    <competency id="3"/>
+    <competency id="4"/>
+  </group>
+  <group title="Polynomial Functions">
+    <competency id="5"/>
+    <competency id="6"/>
+  </group>
+  <group title="Exponential and Logarithmic Functions">
+    <competency id="7"/>
+    <competency id="8"/>
+    <competency id="9"/>
+  </group>
+  <group title="Circular Functions and Trigonometry">
+    <competency id="10"/>
+    <competency id="11"/>
+    <competency id="12"/>
+    <competency id="13"/>
+  </group>
+  <group title="Statistics">
+    <competency id="14"/>
+    <competency id="15"/>
+  </group>
+</group>

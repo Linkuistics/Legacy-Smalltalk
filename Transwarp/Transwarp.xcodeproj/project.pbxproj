@@ -1,0 +1,450 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 44;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0A2400B20CE3F34E002E647F /* LLVMExecutionEngine.o in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A2400A40CE3F34E002E647F /* LLVMExecutionEngine.o */; };
+		0A2400B30CE3F34E002E647F /* LLVMJIT.o in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A2400A50CE3F34E002E647F /* LLVMJIT.o */; };
+		0A2400B40CE3F34E002E647F /* LLVMX86.o in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A2400A60CE3F34E002E647F /* LLVMX86.o */; };
+		0A3AC7750CF64AEC008BE58A /* TranswarpC.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 0A3AC7740CF64AEC008BE58A /* TranswarpC.cpp */; };
+		0A3AC7DC0CF67AE2008BE58A /* Targets.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 0A3AC7DB0CF67AE2008BE58A /* Targets.cpp */; };
+		0A3AC81A0CF69002008BE58A /* ASTConsumers.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 0A3AC8190CF69002008BE58A /* ASTConsumers.cpp */; };
+		0A3AC9310CF70076008BE58A /* TranswarpTest.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 0A3AC9300CF70076008BE58A /* TranswarpTest.cpp */; };
+		0A3AC9590CF70293008BE58A /* ASTConsumers.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 0A3AC8190CF69002008BE58A /* ASTConsumers.cpp */; };
+		0A3AC95A0CF70293008BE58A /* Targets.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 0A3AC7DB0CF67AE2008BE58A /* Targets.cpp */; };
+		0A3AC95B0CF70293008BE58A /* TranswarpLLVM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5073E0C409E734A800EC74B6 /* TranswarpLLVM.cpp */; };
+		0A3AC95C0CF70293008BE58A /* TranswarpC.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 0A3AC7740CF64AEC008BE58A /* TranswarpC.cpp */; };
+		0A3AC9600CF702C2008BE58A /* LLVMExecutionEngine.o in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A2400A40CE3F34E002E647F /* LLVMExecutionEngine.o */; };
+		0A3AC9610CF702C2008BE58A /* LLVMJIT.o in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A2400A50CE3F34E002E647F /* LLVMJIT.o */; };
+		0A3AC9620CF702C2008BE58A /* LLVMX86.o in Frameworks */ = {isa = PBXBuildFile; fileRef = 0A2400A60CE3F34E002E647F /* LLVMX86.o */; };
+		50149BDA09E781A5002DEE6A /* Transwarp.h in Headers */ = {isa = PBXBuildFile; fileRef = 50149BD909E781A5002DEE6A /* Transwarp.h */; };
+		5073E0CB09E734E500EC74B6 /* TranswarpLLVM.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 5073E0C409E734A800EC74B6 /* TranswarpLLVM.cpp */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0A2400A40CE3F34E002E647F /* LLVMExecutionEngine.o */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.objfile"; name = LLVMExecutionEngine.o; path = ../ThirdParty/llvm.org/llvm/Release/lib/LLVMExecutionEngine.o; sourceTree = SOURCE_ROOT; };
+		0A2400A50CE3F34E002E647F /* LLVMJIT.o */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.objfile"; name = LLVMJIT.o; path = ../ThirdParty/llvm.org/llvm/Release/lib/LLVMJIT.o; sourceTree = SOURCE_ROOT; };
+		0A2400A60CE3F34E002E647F /* LLVMX86.o */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.objfile"; name = LLVMX86.o; path = ../ThirdParty/llvm.org/llvm/Release/lib/LLVMX86.o; sourceTree = SOURCE_ROOT; };
+		0A3AC7740CF64AEC008BE58A /* TranswarpC.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = TranswarpC.cpp; sourceTree = "<group>"; };
+		0A3AC7D90CF67AE2008BE58A /* PPCBuiltins.def */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = PPCBuiltins.def; sourceTree = "<group>"; };
+		0A3AC7DA0CF67AE2008BE58A /* X86Builtins.def */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = X86Builtins.def; sourceTree = "<group>"; };
+		0A3AC7DB0CF67AE2008BE58A /* Targets.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = Targets.cpp; sourceTree = "<group>"; };
+		0A3AC8190CF69002008BE58A /* ASTConsumers.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = ASTConsumers.cpp; sourceTree = "<group>"; };
+		0A3AC9230CF6FFAA008BE58A /* TranswarpTest */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = TranswarpTest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0A3AC9300CF70076008BE58A /* TranswarpTest.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; path = TranswarpTest.cpp; sourceTree = "<group>"; };
+		32BAE0B70371A74B00C91783 /* Transwarp_Prefix.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Transwarp_Prefix.pch; sourceTree = "<group>"; };
+		50149BD909E781A5002DEE6A /* Transwarp.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Transwarp.h; sourceTree = "<group>"; };
+		5073E0C409E734A800EC74B6 /* TranswarpLLVM.cpp */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.cpp; path = TranswarpLLVM.cpp; sourceTree = "<group>"; };
+		5073E0C609E734A800EC74B6 /* TranswarpProj.xcconfig */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = text.xcconfig; path = TranswarpProj.xcconfig; sourceTree = "<group>"; };
+		5073E0C709E734A800EC74B6 /* TranswarpTarget.xcconfig */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = text.xcconfig; path = TranswarpTarget.xcconfig; sourceTree = "<group>"; };
+		50B2938909F016FC00694E55 /* TranswarpPriv.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TranswarpPriv.h; sourceTree = "<group>"; };
+		D2AAC09D05546B4700DB518D /* libTranswarp.dylib */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.dylib"; includeInIndex = 0; path = libTranswarp.dylib; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0A3AC9210CF6FFAA008BE58A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0A3AC9600CF702C2008BE58A /* LLVMExecutionEngine.o in Frameworks */,
+				0A3AC9610CF702C2008BE58A /* LLVMJIT.o in Frameworks */,
+				0A3AC9620CF702C2008BE58A /* LLVMX86.o in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D2AAC09B05546B4700DB518D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0A2400B20CE3F34E002E647F /* LLVMExecutionEngine.o in Frameworks */,
+				0A2400B30CE3F34E002E647F /* LLVMJIT.o in Frameworks */,
+				0A2400B40CE3F34E002E647F /* LLVMX86.o in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		034768DDFF38A45A11DB9C8B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				D2AAC09D05546B4700DB518D /* libTranswarp.dylib */,
+				0A3AC9230CF6FFAA008BE58A /* TranswarpTest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		0867D691FE84028FC02AAC07 /* Transwarp */ = {
+			isa = PBXGroup;
+			children = (
+				5073E0CA09E734BC00EC74B6 /* Configuration Files */,
+				08FB77ACFE841707C02AAC07 /* Source */,
+				0A3AC8DB0CF6C0F6008BE58A /* External Objects */,
+				034768DDFF38A45A11DB9C8B /* Products */,
+			);
+			name = Transwarp;
+			sourceTree = "<group>";
+		};
+		08FB77ACFE841707C02AAC07 /* Source */ = {
+			isa = PBXGroup;
+			children = (
+				32BAE0B70371A74B00C91783 /* Transwarp_Prefix.pch */,
+				50149BD909E781A5002DEE6A /* Transwarp.h */,
+				50B2938909F016FC00694E55 /* TranswarpPriv.h */,
+				0A3AC7D90CF67AE2008BE58A /* PPCBuiltins.def */,
+				0A3AC7DA0CF67AE2008BE58A /* X86Builtins.def */,
+				0A3AC8190CF69002008BE58A /* ASTConsumers.cpp */,
+				0A3AC7DB0CF67AE2008BE58A /* Targets.cpp */,
+				5073E0C409E734A800EC74B6 /* TranswarpLLVM.cpp */,
+				0A3AC7740CF64AEC008BE58A /* TranswarpC.cpp */,
+				0A3AC9300CF70076008BE58A /* TranswarpTest.cpp */,
+			);
+			name = Source;
+			sourceTree = "<group>";
+		};
+		0A3AC8DB0CF6C0F6008BE58A /* External Objects */ = {
+			isa = PBXGroup;
+			children = (
+				0A2400A40CE3F34E002E647F /* LLVMExecutionEngine.o */,
+				0A2400A50CE3F34E002E647F /* LLVMJIT.o */,
+				0A2400A60CE3F34E002E647F /* LLVMX86.o */,
+			);
+			name = "External Objects";
+			sourceTree = "<group>";
+		};
+		5073E0CA09E734BC00EC74B6 /* Configuration Files */ = {
+			isa = PBXGroup;
+			children = (
+				5073E0C609E734A800EC74B6 /* TranswarpProj.xcconfig */,
+				5073E0C709E734A800EC74B6 /* TranswarpTarget.xcconfig */,
+			);
+			name = "Configuration Files";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		D2AAC09905546B4700DB518D /* Headers */ = {
+			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				50149BDA09E781A5002DEE6A /* Transwarp.h in Headers */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		0A3AC9220CF6FFAA008BE58A /* TranswarpTest */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0A3AC9270CF6FFC9008BE58A /* Build configuration list for PBXNativeTarget "TranswarpTest" */;
+			buildPhases = (
+				0A3AC9200CF6FFAA008BE58A /* Sources */,
+				0A3AC9210CF6FFAA008BE58A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TranswarpTest;
+			productName = TranswarpTest;
+			productReference = 0A3AC9230CF6FFAA008BE58A /* TranswarpTest */;
+			productType = "com.apple.product-type.tool";
+		};
+		D2AAC09C05546B4700DB518D /* Transwarp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1DEB916008733D950010E9CD /* Build configuration list for PBXNativeTarget "Transwarp" */;
+			buildPhases = (
+				D2AAC09905546B4700DB518D /* Headers */,
+				D2AAC09A05546B4700DB518D /* Sources */,
+				D2AAC09B05546B4700DB518D /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Transwarp;
+			productName = libTranswarp;
+			productReference = D2AAC09D05546B4700DB518D /* libTranswarp.dylib */;
+			productType = "com.apple.product-type.library.dynamic";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0867D690FE84028FC02AAC07 /* Project object */ = {
+			isa = PBXProject;
+			buildConfigurationList = 1DEB916408733D950010E9CD /* Build configuration list for PBXProject "Transwarp" */;
+			compatibilityVersion = "Xcode 3.0";
+			hasScannedForEncodings = 1;
+			mainGroup = 0867D691FE84028FC02AAC07 /* Transwarp */;
+			productRefGroup = 034768DDFF38A45A11DB9C8B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				D2AAC09C05546B4700DB518D /* Transwarp */,
+				0A3AC9220CF6FFAA008BE58A /* TranswarpTest */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0A3AC9200CF6FFAA008BE58A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0A3AC9310CF70076008BE58A /* TranswarpTest.cpp in Sources */,
+				0A3AC9590CF70293008BE58A /* ASTConsumers.cpp in Sources */,
+				0A3AC95A0CF70293008BE58A /* Targets.cpp in Sources */,
+				0A3AC95B0CF70293008BE58A /* TranswarpLLVM.cpp in Sources */,
+				0A3AC95C0CF70293008BE58A /* TranswarpC.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D2AAC09A05546B4700DB518D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5073E0CB09E734E500EC74B6 /* TranswarpLLVM.cpp in Sources */,
+				0A3AC7750CF64AEC008BE58A /* TranswarpC.cpp in Sources */,
+				0A3AC7DC0CF67AE2008BE58A /* Targets.cpp in Sources */,
+				0A3AC81A0CF69002008BE58A /* ASTConsumers.cpp in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0A3AC9250CF6FFAB008BE58A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_MODEL_TUNING = G5;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				INSTALL_PATH = /usr/local/bin;
+				LINK_WITH_STANDARD_LIBRARIES = YES;
+				OTHER_LDFLAGS = (
+					"-lclangSEMA",
+					"-lclangCodeGen",
+					"-lclangAST",
+					"-lclangAnalysis",
+					"-lclangParse",
+					"-lclangLex",
+					"-lclangBasic",
+					"-lLLVMBitReader",
+					"-lLLVMBitWriter",
+					"-lLLVMInstrumentation",
+					"-lLLVMipo",
+					"-lLLVMTarget",
+					"-lLLVMipa",
+					"-lLLVMCodeGen",
+					"-lLLVMAnalysis",
+					"-lLLVMSelectionDAG",
+					"-lLLVMScalarOpts",
+					"-lLLVMAsmParser",
+					"-lLLVMTransformUtils",
+					"-lLLVMCore",
+					"-lLLVMSupport",
+					"-lLLVMSystem",
+				);
+				PREBINDING = NO;
+				PRODUCT_NAME = TranswarpTest;
+				ZERO_LINK = NO;
+			};
+			name = Debug;
+		};
+		0A3AC9260CF6FFAB008BE58A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_ENABLE_FIX_AND_CONTINUE = NO;
+				GCC_MODEL_TUNING = G5;
+				INSTALL_PATH = /usr/local/bin;
+				LINK_WITH_STANDARD_LIBRARIES = YES;
+				OTHER_LDFLAGS = (
+					"-lclangSEMA",
+					"-lclangCodeGen",
+					"-lclangAST",
+					"-lclangAnalysis",
+					"-lclangParse",
+					"-lclangLex",
+					"-lclangBasic",
+					"-lLLVMBitReader",
+					"-lLLVMBitWriter",
+					"-lLLVMInstrumentation",
+					"-lLLVMipo",
+					"-lLLVMTarget",
+					"-lLLVMipa",
+					"-lLLVMCodeGen",
+					"-lLLVMAnalysis",
+					"-lLLVMSelectionDAG",
+					"-lLLVMScalarOpts",
+					"-lLLVMAsmParser",
+					"-lLLVMTransformUtils",
+					"-lLLVMCore",
+					"-lLLVMSupport",
+					"-lLLVMSystem",
+				);
+				PREBINDING = NO;
+				PRODUCT_NAME = TranswarpTest;
+				ZERO_LINK = NO;
+			};
+			name = Release;
+		};
+		1DEB916108733D950010E9CD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5073E0C709E734A800EC74B6 /* TranswarpTarget.xcconfig */;
+			buildSettings = {
+				GCC_ENABLE_CPP_EXCEPTIONS = NO;
+				GCC_ENABLE_CPP_RTTI = NO;
+				LINK_WITH_STANDARD_LIBRARIES = YES;
+				OTHER_LDFLAGS = (
+					"-lclangSEMA",
+					"-lclangCodeGen",
+					"-lclangAST",
+					"-lclangAnalysis",
+					"-lclangParse",
+					"-lclangLex",
+					"-lclangBasic",
+					"-lLLVMBitReader",
+					"-lLLVMBitWriter",
+					"-lLLVMInstrumentation",
+					"-lLLVMipo",
+					"-lLLVMTarget",
+					"-lLLVMipa",
+					"-lLLVMCodeGen",
+					"-lLLVMAnalysis",
+					"-lLLVMSelectionDAG",
+					"-lLLVMScalarOpts",
+					"-lLLVMAsmParser",
+					"-lLLVMTransformUtils",
+					"-lLLVMCore",
+					"-lLLVMSupport",
+					"-lLLVMSystem",
+				);
+			};
+			name = Debug;
+		};
+		1DEB916208733D950010E9CD /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5073E0C709E734A800EC74B6 /* TranswarpTarget.xcconfig */;
+			buildSettings = {
+				GCC_ENABLE_CPP_EXCEPTIONS = NO;
+				GCC_ENABLE_CPP_RTTI = NO;
+				LINK_WITH_STANDARD_LIBRARIES = YES;
+				OTHER_LDFLAGS = (
+					"-lclangSEMA",
+					"-lclangCodeGen",
+					"-lclangAST",
+					"-lclangAnalysis",
+					"-lclangParse",
+					"-lclangLex",
+					"-lclangBasic",
+					"-lLLVMBitReader",
+					"-lLLVMBitWriter",
+					"-lLLVMInstrumentation",
+					"-lLLVMipo",
+					"-lLLVMTarget",
+					"-lLLVMipa",
+					"-lLLVMCodeGen",
+					"-lLLVMAnalysis",
+					"-lLLVMSelectionDAG",
+					"-lLLVMScalarOpts",
+					"-lLLVMAsmParser",
+					"-lLLVMTransformUtils",
+					"-lLLVMCore",
+					"-lLLVMSupport",
+					"-lLLVMSystem",
+				);
+				STRIP_INSTALLED_PRODUCT = YES;
+				STRIP_STYLE = "non-global";
+			};
+			name = Release;
+		};
+		1DEB916508733D950010E9CD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5073E0C609E734A800EC74B6 /* TranswarpProj.xcconfig */;
+			buildSettings = {
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				GCC_ENABLE_CPP_EXCEPTIONS = NO;
+				GCC_ENABLE_CPP_RTTI = NO;
+				GCC_ENABLE_FIX_AND_CONTINUE = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					_DEBUG,
+					_GNU_SOURCE,
+					__STDC_LIMIT_MACROS,
+				);
+				LIBRARY_SEARCH_PATHS = /Users/antony/Development/ThirdParty/llvm.org/llvm/Debug/lib/;
+				SDKROOT = "$(DEVELOPER_SDK_DIR)/MacOSX10.5.sdk";
+				STANDARD_C_PLUS_PLUS_LIBRARY_TYPE = dynamic;
+				USER_HEADER_SEARCH_PATHS = "/Users/antony/Development/ThirdParty/llvm.org/llvm/include/ /Users/antony/Development/ThirdParty/llvm.org/llvm/tools/clang/include/";
+				ZERO_LINK = NO;
+			};
+			name = Debug;
+		};
+		1DEB916608733D950010E9CD /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5073E0C609E734A800EC74B6 /* TranswarpProj.xcconfig */;
+			buildSettings = {
+				ARCHS = i386;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				GCC_ENABLE_CPP_EXCEPTIONS = NO;
+				GCC_ENABLE_CPP_RTTI = NO;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					_GNU_SOURCE,
+					__STDC_LIMIT_MACROS,
+				);
+				LIBRARY_SEARCH_PATHS = /Users/antony/Development/ThirdParty/llvm.org/llvm/Release/lib/;
+				LINK_WITH_STANDARD_LIBRARIES = NO;
+				PRESERVE_DEAD_CODE_INITS_AND_TERMS = YES;
+				SDKROOT = "$(DEVELOPER_SDK_DIR)/MacOSX10.5.sdk";
+				SEPARATE_STRIP = YES;
+				STANDARD_C_PLUS_PLUS_LIBRARY_TYPE = dynamic;
+				STRIP_STYLE = "non-global";
+				USER_HEADER_SEARCH_PATHS = "/Users/antony/Development/ThirdParty/llvm.org/llvm/include/ /Users/antony/Development/ThirdParty/llvm.org/llvm/tools/clang/include/";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0A3AC9270CF6FFC9008BE58A /* Build configuration list for PBXNativeTarget "TranswarpTest" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0A3AC9250CF6FFAB008BE58A /* Debug */,
+				0A3AC9260CF6FFAB008BE58A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1DEB916008733D950010E9CD /* Build configuration list for PBXNativeTarget "Transwarp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1DEB916108733D950010E9CD /* Debug */,
+				1DEB916208733D950010E9CD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1DEB916408733D950010E9CD /* Build configuration list for PBXProject "Transwarp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1DEB916508733D950010E9CD /* Debug */,
+				1DEB916608733D950010E9CD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0867D690FE84028FC02AAC07 /* Project object */;
+}

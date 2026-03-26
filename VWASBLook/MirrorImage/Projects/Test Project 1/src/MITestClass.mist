@@ -1,0 +1,13 @@
+define class: #{MITestClass} superclass: #{Object} is: [ :def |
+
+	def
+		
+		shared_var: #SomeSharedVar init: 'Array new: 20';
+		
+		var: #myVar;
+		var: #otherVar2;
+		var: #aNewVar;
+		
+	end.
+	
+]

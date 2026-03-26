@@ -1,0 +1,3 @@
+"define class: #{PartialFile} superclass: #{Object} is: [:def | ]"
+
+define namespace: #{PartialFile} is: [ :def | ]

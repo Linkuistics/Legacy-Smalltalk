@@ -1,0 +1,96 @@
+table.ButtonBlock
+{
+	margin-left: 1px;
+}
+
+table.ButtonBlock td
+{
+	border: 1px solid #aaa;
+	padding: 0;
+}
+
+table.ButtonBlock div.holder
+{
+	cursor: pointer;
+	background-color: white;
+	padding: 4px;
+}
+
+table.ButtonBlock div.holder:hover
+{
+	background-color: #B5D5FF;
+}
+
+table.ButtonBlock div.holder.disabled
+{
+	cursor: normal !important;
+	background-color: #eee !important;
+}
+
+table.ButtonBlock div.image
+{
+	width: 8px;
+	height: 8px;
+	background-repeat: no-repeat;
+	background-image: url(/resources/surf/graphics/Buttons.png);
+}
+
+table.ButtonBlock div.add div
+{
+	background-position: 0px 0px;
+}
+
+table.ButtonBlock div.add.disabled div
+{
+	background-position: 0px -8px;
+}
+
+table.ButtonBlock div.delete div
+{
+	background-position: -8px 0px;
+}
+
+table.ButtonBlock div.delete.disabled div
+{
+	background-position: -8px -8px;
+}
+
+table.ButtonBlock div.move_up div
+{
+	background-position: -16px 0px;
+}
+
+table.ButtonBlock div.move_up.disabled div
+{
+	background-position: -16px -8px;
+}
+
+table.ButtonBlock div.move_down div
+{
+	background-position: -24px 0px;
+}
+
+table.ButtonBlock div.move_down.disabled div
+{
+	background-position: -24px -8px;
+}
+
+table.ButtonBlock div.move_left div
+{
+	background-position: -32px 0px;
+}
+
+table.ButtonBlock div.move_left.disabled div
+{
+	background-position: -32px -8px;
+}
+
+table.ButtonBlock div.move_right div
+{
+	background-position: -40px 0px;
+}
+
+table.ButtonBlock div.move_right.disabled div
+{
+	background-position: -40px -8px;
+}

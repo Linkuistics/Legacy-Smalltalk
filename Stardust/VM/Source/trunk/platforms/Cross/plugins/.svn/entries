@@ -1,0 +1,118 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/Cross/plugins
+http://squeakvm.org/svn/squeak
+
+
+
+2008-04-22T16:01:26.104929Z
+1856
+piumarta
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+PseudoTTYPlugin
+dir
+
+JPEGReadWriter2Plugin
+dir
+
+Squeak3D
+dir
+
+ExuperyPlugin
+dir
+
+SoundGenerationPlugin
+dir
+
+DropPlugin
+dir
+
+ExampleSurfacePlugin
+dir
+
+HostWindowPlugin
+dir
+
+UUIDPlugin
+dir
+
+RePlugin
+dir
+
+SecurityPlugin
+dir
+
+SqueakFFIPrims
+dir
+
+FileCopyPlugin
+dir
+
+Mpeg3Plugin
+dir
+
+B3DAcceleratorPlugin
+dir
+
+InternetConfigPlugin
+dir
+
+FloatMathPlugin
+dir
+
+FilePlugin
+dir
+
+SerialPlugin
+dir
+
+MIDIPlugin
+dir
+
+CroquetPlugin
+dir
+
+SoundCodecPrims
+dir
+
+AsynchFilePlugin
+dir
+
+PrintJobPlugin
+dir
+
+SocketPlugin
+dir
+
+SoundPlugin
+dir
+
+SurfacePlugin
+dir
+
+JoystickTabletPlugin
+dir
+
+QuicktimePlugin
+dir
+
+LocalePlugin
+dir
+

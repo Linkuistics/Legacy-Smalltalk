@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<book version="5.0" xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:xi="http://www.w3.org/2001/XInclude" xmlns:svg="http://www.w3.org/2000/svg"
+  xmlns:m="http://www.w3.org/1998/Math/MathML" xmlns:html="http://www.w3.org/1999/xhtml"
+  xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:db="http://docbook.org/ns/docbook">
+  <info><title>MirrorImage for VisualWorks</title><author>
+      <personname>Antony Blakey</personname>
+    </author><address><email>antony.blakey@linkuistics.com.au</email></address>
+    <pubdate>June 2008</pubdate>
+  </info>
+  <chapter>
+    <title>A simple walkthrough</title>
+    <para/>
+  </chapter>
+  <chapter>
+    <title>File Syntax</title>
+    <para/>
+  </chapter>
+  <chapter>
+    <title>Architecture</title>
+    <section>
+      <title>Static Model</title>
+      <para>
+        <mediaobject>
+          <imageobject role="html">
+            <imagedata fileref="StaticModel.svg" format="SVG"/>
+          </imageobject>
+          <imageobject role="fo">
+            <imagedata fileref="StaticModel.svg" format="SVG" scalefit="1" width="100%"/>
+          </imageobject>
+        </mediaobject>
+      </para>
+    </section>
+    <section>
+      <title>Dynamic Model</title>
+      <para>
+        <mediaobject>
+          <imageobject role="html">
+            <imagedata fileref="DynamicModel.svg" format="SVG"/>
+          </imageobject>
+          <imageobject role="fo">
+            <imagedata fileref="DynamicModel.svg" format="SVG" scalefit="1" width="100%"/>
+          </imageobject>
+        </mediaobject>
+      </para>
+    </section>
+    <section>
+      <title>DSL Mechanism</title>
+      <para/>
+    </section>
+    <section>
+      <title>Handling File System Changes</title>
+      <section>
+        <title>∅ → Namespace</title>
+        <para></para>
+      </section>
+      <section>
+        <title>∅ → Class</title>
+        <para></para>
+      </section>
+      <section>
+        <title>Class → ∅</title>
+        <para></para>
+      </section>
+      <section>
+        <title>Namespace → ∅</title>
+        <para></para>
+      </section>
+      <section>
+        <title>Namespace → Class</title>
+        <para></para>
+      </section>
+      <section>
+        <title>Class → Namespace</title>
+        <para></para>
+      </section>
+      <section>
+        <title>Namespace → Namespace</title>
+        <para></para>
+      </section>
+      <section>
+        <title>Class → Class</title>
+        <para></para>
+      </section>
+    </section>
+    <section>
+      <title>Handling Code Changes From the VisualWorks UI</title>
+      <para/>
+    </section>
+    <section>
+      <title>Refactoring Browser UI Integration</title>
+      <para/>
+    </section>
+  </chapter>
+  <chapter>
+    <title>Extending MirrorImage</title>
+    <para/>
+  </chapter>
+</book>

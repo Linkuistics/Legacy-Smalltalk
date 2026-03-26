@@ -1,0 +1,7 @@
+define configuration
+
+	load_project: '/Users/antony/Development/VisualWorks/MirrorImage/Projects/Test Project 1';
+	load_all_projects_in: '/Users/antony/Development/VisualWorks/MirrorImage/DefaultProjects/';
+	include: '/Users/antony/Development/VisualWorks/MirrorImage/SharedProjects/configuration.mist';
+
+end

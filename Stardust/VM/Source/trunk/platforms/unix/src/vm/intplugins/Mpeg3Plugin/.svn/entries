@@ -1,0 +1,40 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/unix/src/vm/intplugins/Mpeg3Plugin
+http://squeakvm.org/svn/squeak
+
+
+
+2008-05-09T18:29:19.940884Z
+1870
+piumarta
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+Mpeg3Plugin.c
+file
+
+
+
+
+2008-09-30T01:29:51.000000Z
+87a4ff50d2501fe875b4d3be3de17ea7
+2008-05-09T18:29:19.940884Z
+1870
+piumarta
+

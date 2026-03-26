@@ -1,0 +1,115 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/unix/plugins
+http://squeakvm.org/svn/squeak
+
+
+
+2008-04-28T19:11:59.143413Z
+1859
+piumarta
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+PseudoTTYPlugin
+dir
+
+JPEGReadWriter2Plugin
+dir
+
+RomePlugin
+dir
+
+DropPlugin
+dir
+
+UUIDPlugin
+dir
+
+SecurityPlugin
+dir
+
+AioPlugin
+dir
+
+SqueakFFIPrims
+dir
+
+FileCopyPlugin
+dir
+
+Mpeg3Plugin
+dir
+
+OggPlugin
+dir
+
+ImmX11Plugin
+dir
+
+B3DAcceleratorPlugin
+dir
+
+FilePlugin
+dir
+
+FloatMathPlugin
+dir
+
+SerialPlugin
+dir
+
+ClipboardExtendedPlugin
+dir
+
+MIDIPlugin
+dir
+
+UnixOSProcessPlugin
+dir
+
+AsynchFilePlugin
+dir
+
+PrintJobPlugin
+dir
+
+SocketPlugin
+dir
+
+SoundPlugin
+dir
+
+GStreamerPlugin
+dir
+
+JoystickTabletPlugin
+dir
+
+DBusPlugin
+dir
+
+VideoForLinuxPlugin
+dir
+
+XDisplayControlPlugin
+dir
+
+LocalePlugin
+dir
+

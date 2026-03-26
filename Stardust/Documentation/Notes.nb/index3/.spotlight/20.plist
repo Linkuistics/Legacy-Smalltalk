@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>keywords</key>
+	<string></string>
+	<key>txt</key>
+	<string>Workspace LSDCommandSelector reset.
+LSDCommandSelector default.
+
+OBSmartRootNode classPool at: #Instances put: OrderedCollection new.
+
+OBMorphicIcons initialize.
+LSDLookAndFeelAssets reloadIconAssets.
+LSDLookAndFeelAssets reloadWidgetAssets.
+
+LSDHoverCoordinator reset.
+
+(LSDImageConverter convertImage: 'SearchIcon') asMorph openInWorld.
+
+Object setHaltOnce.
+Object clearHaltOnce.
+
+LSDSimpleMenuBarMorph reset.
+LSDSimpleMenuBarMorph default.
+
+(PNGReadWriter formFromFileNamed: '/Users/antony/Development/Squeak/Stardust/Branding/SmalltalkPro.png') asMorph openInWorld. </string>
+</dict>
+</plist>

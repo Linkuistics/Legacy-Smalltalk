@@ -1,0 +1,96 @@
+/*
+
+Tabs - important styles to ensure accessibility in print
+
+*/
+@media projection, screen { /* Use class for showing/hiding tab content, so that visibility can be better controlled in different media types... */
+    .tabs-hide {
+        display: none;
+    }
+}
+@media print {
+    .anchors {
+        display: none;
+    }
+}
+
+/*
+
+Tabs - not important for accessibility, just for the look of it...
+
+*/
+
+.tabs_separator
+{
+	height: 5px;
+	margin: -1ex -1ex 1ex -1ex;
+	background-color: #EEE;
+	border-bottom: 1px solid #999;
+}
+
+.anchors {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+	padding-top: 3px;
+	border-bottom: 1px solid #999;
+}
+
+.anchors:after { /* clearing without presentational markup, IE gets extra treatment */
+    display: block;
+    clear: both;
+    content: " ";
+}
+
+.anchors li {
+    float: left;
+	margin-bottom: -1px;
+	border-right: 1px solid #999;
+}
+
+.anchors li.first {
+	border-left: 1px solid #999;
+}
+
+.anchors li a {
+    display: block;
+    position: relative;
+    z-index: 2;
+    padding: 2px 6px 2px 6px;
+    color: #000;
+    text-decoration: none;
+    border-bottom: 1px solid #999;
+	border-top: 1px solid #999;
+	background-color: #DDD;
+}
+
+.anchors .tabs-selected a {
+	background-color: #FFF;
+	border-top: 1px solid #999;
+    border-bottom: 1px solid #FFF;
+}
+
+.anchors .tabs-selected a:link, .anchors .tabs-selected a:visited,
+.anchors .tabs-disabled a:link, .anchors .tabs-disabled a:visited { /* @ Opera, use pseudo classes otherwise it confuses cursor... */
+    cursor: text;
+}
+.anchors a:hover, .anchors a:focus, .anchors a:active {
+    cursor: pointer;
+}
+.anchors .tabs-disabled {
+    opacity: .4;
+}
+.anchors .tabs-disabled a:hover, .anchors .tabs-disabled a:focus, .anchors .tabs-disabled a:active {
+    background: transparent;
+}
+.fragment {
+    padding: 1ex;
+	border: 1px solid #999;
+	border-top: 0;
+}
+.anchors .tabs-selected .tabs-loading {
+    padding-left: 25px;
+    background-image: url(loading.gif);
+    background-position: 4px 50%;
+    background-repeat: no-repeat;
+}

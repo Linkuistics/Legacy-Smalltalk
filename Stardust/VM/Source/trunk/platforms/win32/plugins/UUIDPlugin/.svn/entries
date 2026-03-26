@@ -1,0 +1,41 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/win32/plugins/UUIDPlugin
+http://squeakvm.org/svn/squeak
+
+
+
+2002-05-04T23:20:28.000000Z
+342
+andreasraab
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+sqWin32UUID.c
+file
+
+
+
+
+2008-09-30T01:29:37.000000Z
+3edcdf4c61bd8ef3f51571b7655064be
+2002-05-04T23:20:28.000000Z
+342
+andreasraab
+has-props
+

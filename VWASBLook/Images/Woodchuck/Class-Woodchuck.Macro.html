@@ -1,0 +1,37 @@
+<html><head><meta content="text/html; charset=UTF-8" http-equiv="content-type"/><title/></head><style type="text/css"><!--
+			.title { color:#FFFFFF; font-size:1.25em; font-family:sans-serif }
+			.subtitle { color:#FFFFFF; font-size:1em; font-family:sans-serif }
+			.identifier { font-weight:bold }
+			.lightborder { border-width:1px; border-style:solid; border-color:#EEEEEE }
+			.caption { font-weight:bold; font-size:1.0em; font-family:sans-serif }
+			.subcaption { font-weight:bold; font-size:1.0em}
+			.selector { font-weight:bold }
+			.argument {  }
+			.externalRef {  font-style:italic }
+			.componenttype { color:#888888  }
+			td { padding:2px; vertical-align:top }
+			td.caption { padding:10px; background-color:#88CCFF  }
+			td.titlerow { padding:10px; background-color:#002244  }
+			a.bright:link { font-weight:bold; color:#FFFFFF }
+			a.bright:visited { font-weight:bold; color:#FFFFFF }
+			a.bright:active { font-weight:bold; color:#00AAFF }
+			a:link { color:#0000AA }
+			a:visited { color:#0000AA }
+			a:active { color:#0066AA }
+		--></style><body><table width="100%"><tr><td class="titlerow"><span class="title">Class <span class="identifier">Macro</span></span><br/><span class="subtitle">Package 
+					<a class="bright" href="Package-WoodchuckPatternFormatter.html">WoodchuckPatternFormatter</a>
+				namespace
+				<span class="identifier">Woodchuck</span></span></td></tr><tr><td><a href="#ClassMethods">Class methods</a> 
+				<a href="#InstanceMethods">Instance methods</a></td></tr></table><table width="100%"><colgroup><col width="1%"/><col width="99%"/></colgroup><tr><td colspan="2"><span class="subcaption">Superclasses:</span><br/><a href="Class-Core.Object.html">Core.Object</a><br/></td></tr><tr><td colspan="2"><span class="subcaption">Subclasses:</span><br/><a href="Class-Woodchuck.ConfigurableMacro.html">Woodchuck.ConfigurableMacro</a>
+	 
+<a href="Class-Woodchuck.ConstantStringMacro.html">Woodchuck.ConstantStringMacro</a>
+	 
+<a href="Class-Woodchuck.LogLevelMacro.html">Woodchuck.LogLevelMacro</a>
+	 
+<a href="Class-Woodchuck.MemoryMacro.html">Woodchuck.MemoryMacro</a>
+	 
+<a href="Class-Woodchuck.MessageMacro.html">Woodchuck.MessageMacro</a>
+	 
+<a href="Class-Woodchuck.TimestampMacro.html">Woodchuck.TimestampMacro</a>
+	 
+</td></tr></table><table width="100%"><tr><td class="caption" width="100%"><a name="ClassComment">Class comment</a></td></tr><tr><td>A macro outputs a single aspect of the log entry. It's up to the concrete implementation what to output.</td></tr></table><table width="100%"><tr><td class="caption">Instance variables</td></tr><tr><td class="lightborder">pad</td></tr><tr><td class="lightborder">padSize</td></tr></table><table width="100%"><colgroup><col width="1%"/><col width="99%"/></colgroup><tr><td class="caption" colspan="2" width="100%"><a name="ClassMethodsSummary">Class methods summary</a></td></tr><tr><td class="lightborder"><a href="#class_new">new</a></td><td class="lightborder"/></tr></table><table width="100%"><colgroup><col width="1%"/><col width="99%"/></colgroup><tr><td class="caption" colspan="2" width="100%"><a name="InstanceMethodsSummary">Instance methods summary</a></td></tr><tr><td class="lightborder"><a href="#inst_configurefrom__2">configureFrom:</a></td><td class="lightborder"> If the pattern requires additional information, it can parse it from the parameter string right now </td></tr><tr><td class="lightborder"><a href="#inst_defaultpadsize_2">defaultPadSize</a></td><td class="lightborder"> default pad size, used in the case that no pad size was explicitely specified </td></tr><tr><td class="lightborder"><a href="#inst_initialize">initialize</a></td><td class="lightborder"/></tr><tr><td class="lightborder"><a href="#inst_pad">pad</a></td><td class="lightborder"/></tr><tr><td class="lightborder"><a href="#inst_pad_padsize__3">pad:padSize:</a></td><td class="lightborder"/></tr><tr><td class="lightborder"><a href="#inst_padsize_1">padSize</a></td><td class="lightborder"/></tr><tr><td class="lightborder"><a href="#inst_writelogentry_on__4">writeLogEntry:on:</a></td><td class="lightborder"/></tr><tr><td class="lightborder"><a href="#inst_writeunpaddedlogentry_on__5">writeUnpaddedLogEntry:on:</a></td><td class="lightborder"/></tr></table><table width="100%"><tr><td class="caption" width="100%"><a name="ClassMethods">Class methods</a></td></tr><tr><td class="lightborder"><a id="class_new"><span class="selector">new </span><p/></a></td></tr></table><table width="100%"><tr><td class="caption" width="100%"><a name="InstanceMethods">Instance methods</a></td></tr><tr><td class="lightborder"><a id="inst_configurefrom__2"><span class="selector">configureFrom: </span><span class="argument">aStringOrNil </span><p/> If the pattern requires additional information, it can parse it from the parameter string right now </a></td></tr><tr><td class="lightborder"><a id="inst_defaultpadsize_2"><span class="selector">defaultPadSize </span><p/> default pad size, used in the case that no pad size was explicitely specified </a></td></tr><tr><td class="lightborder"><a id="inst_initialize"><span class="selector">initialize </span><p/></a></td></tr><tr><td class="lightborder"><a id="inst_pad"><span class="selector">pad </span><p/></a></td></tr><tr><td class="lightborder"><a id="inst_pad_padsize__3"><span class="selector">pad: </span><span class="argument">aBoolean </span><span class="selector">padSize: </span><span class="argument">aPadSize </span><p/></a></td></tr><tr><td class="lightborder"><a id="inst_padsize_1"><span class="selector">padSize </span><p/></a></td></tr><tr><td class="lightborder"><a id="inst_writelogentry_on__4"><span class="selector">writeLogEntry: </span><span class="argument">aLogEntry </span><span class="selector">on: </span><span class="argument">aStream </span><p/></a></td></tr><tr><td class="lightborder"><a id="inst_writeunpaddedlogentry_on__5"><span class="selector">writeUnpaddedLogEntry: </span><span class="argument">aLogEntry </span><span class="selector">on: </span><span class="argument">aStream </span><p/></a></td></tr></table></body></html>

@@ -1,0 +1,273 @@
+// !$*UTF8*$!
+{
+	0867D690FE84028FC02AAC07 /* Project object */ = {
+		activeArchitecture = i386;
+		activeBuildConfigurationName = Release;
+		activeExecutable = 0A3AC9240CF6FFAA008BE58A /* TranswarpTest */;
+		activeTarget = D2AAC09C05546B4700DB518D /* Transwarp */;
+		addToTargets = (
+			0A3AC9220CF6FFAA008BE58A /* TranswarpTest */,
+		);
+		breakpoints = (
+		);
+		codeSenseManager = 0A2400970CE3F322002E647F /* Code sense */;
+		executables = (
+			0A3AC9240CF6FFAA008BE58A /* TranswarpTest */,
+		);
+		perUserDictionary = {
+			PBXConfiguration.PBXFileTableDataSource3.PBXErrorsWarningsDataSource = {
+				PBXFileTableDataSourceColumnSortingDirectionKey = "-1";
+				PBXFileTableDataSourceColumnSortingKey = PBXErrorsWarningsDataSource_LocationID;
+				PBXFileTableDataSourceColumnWidthsKey = (
+					20,
+					877,
+					161.2085,
+				);
+				PBXFileTableDataSourceColumnsKey = (
+					PBXErrorsWarningsDataSource_TypeID,
+					PBXErrorsWarningsDataSource_MessageID,
+					PBXErrorsWarningsDataSource_LocationID,
+				);
+			};
+			PBXConfiguration.PBXFileTableDataSource3.PBXExecutablesDataSource = {
+				PBXFileTableDataSourceColumnSortingDirectionKey = "-1";
+				PBXFileTableDataSourceColumnSortingKey = PBXExecutablesDataSource_NameID;
+				PBXFileTableDataSourceColumnWidthsKey = (
+					22,
+					300,
+					253,
+				);
+				PBXFileTableDataSourceColumnsKey = (
+					PBXExecutablesDataSource_ActiveFlagID,
+					PBXExecutablesDataSource_NameID,
+					PBXExecutablesDataSource_CommentsID,
+				);
+			};
+			PBXConfiguration.PBXFileTableDataSource3.PBXFileTableDataSource = {
+				PBXFileTableDataSourceColumnSortingDirectionKey = "-1";
+				PBXFileTableDataSourceColumnSortingKey = PBXFileDataSource_Filename_ColumnID;
+				PBXFileTableDataSourceColumnWidthsKey = (
+					20,
+					365,
+					20,
+					48,
+					43,
+					43,
+					20,
+				);
+				PBXFileTableDataSourceColumnsKey = (
+					PBXFileDataSource_FiletypeID,
+					PBXFileDataSource_Filename_ColumnID,
+					PBXFileDataSource_Built_ColumnID,
+					PBXFileDataSource_ObjectSize_ColumnID,
+					PBXFileDataSource_Errors_ColumnID,
+					PBXFileDataSource_Warnings_ColumnID,
+					PBXFileDataSource_Target_ColumnID,
+				);
+			};
+			PBXConfiguration.PBXFileTableDataSource3.PBXSymbolsDataSource = {
+				PBXFileTableDataSourceColumnSortingDirectionKey = "-1";
+				PBXFileTableDataSourceColumnSortingKey = PBXSymbolsDataSource_SymbolNameID;
+				PBXFileTableDataSourceColumnWidthsKey = (
+					16,
+					200,
+					50,
+					200,
+				);
+				PBXFileTableDataSourceColumnsKey = (
+					PBXSymbolsDataSource_SymbolTypeIconID,
+					PBXSymbolsDataSource_SymbolNameID,
+					PBXSymbolsDataSource_SymbolTypeID,
+					PBXSymbolsDataSource_ReferenceNameID,
+				);
+			};
+			PBXConfiguration.PBXTargetDataSource.PBXTargetDataSource = {
+				PBXFileTableDataSourceColumnSortingDirectionKey = "-1";
+				PBXFileTableDataSourceColumnSortingKey = PBXFileDataSource_Filename_ColumnID;
+				PBXFileTableDataSourceColumnWidthsKey = (
+					20,
+					325,
+					60,
+					20,
+					48,
+					43,
+					43,
+				);
+				PBXFileTableDataSourceColumnsKey = (
+					PBXFileDataSource_FiletypeID,
+					PBXFileDataSource_Filename_ColumnID,
+					PBXTargetDataSource_PrimaryAttribute,
+					PBXFileDataSource_Built_ColumnID,
+					PBXFileDataSource_ObjectSize_ColumnID,
+					PBXFileDataSource_Errors_ColumnID,
+					PBXFileDataSource_Warnings_ColumnID,
+				);
+			};
+			PBXPerProjectTemplateStateSaveDate = 217548592;
+			PBXWorkspaceStateSaveDate = 217548592;
+		};
+		perUserProjectItems = {
+			0AC8764F0CF85DF40004B2BA /* PBXBookmark */ = 0AC8764F0CF85DF40004B2BA /* PBXBookmark */;
+			0AC876570CF862E50004B2BA /* PBXTextBookmark */ = 0AC876570CF862E50004B2BA /* PBXTextBookmark */;
+		};
+		sourceControlManager = 0A2400960CE3F322002E647F /* Source Control */;
+		userBuildSettings = {
+		};
+	};
+	0A2400960CE3F322002E647F /* Source Control */ = {
+		isa = PBXSourceControlManager;
+		fallbackIsa = XCSourceControlManager;
+		isSCMEnabled = 0;
+		scmConfiguration = {
+		};
+		scmType = "";
+	};
+	0A2400970CE3F322002E647F /* Code sense */ = {
+		isa = PBXCodeSenseManager;
+		indexTemplatePath = "";
+	};
+	0A3AC7740CF64AEC008BE58A /* TranswarpC.cpp */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {787, 2506}}";
+			sepNavSelRange = "{2406, 0}";
+			sepNavVisRange = "{1599, 2401}";
+			sepNavWindowFrame = "{{976, 42}, {846, 1136}}";
+		};
+	};
+	0A3AC7DB0CF67AE2008BE58A /* Targets.cpp */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {787, 6482}}";
+			sepNavSelRange = "{696, 0}";
+			sepNavVisRange = "{0, 2349}";
+			sepNavWindowFrame = "{{141, 47}, {829, 1033}}";
+		};
+	};
+	0A3AC8190CF69002008BE58A /* ASTConsumers.cpp */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {787, 1260}}";
+			sepNavSelRange = "{2475, 0}";
+			sepNavVisRange = "{0, 2300}";
+			sepNavWindowFrame = "{{956, 42}, {846, 1136}}";
+		};
+	};
+	0A3AC9220CF6FFAA008BE58A /* TranswarpTest */ = {
+		activeExec = 0;
+		executables = (
+			0A3AC9240CF6FFAA008BE58A /* TranswarpTest */,
+		);
+	};
+	0A3AC9240CF6FFAA008BE58A /* TranswarpTest */ = {
+		isa = PBXExecutable;
+		activeArgIndices = (
+		);
+		argumentStrings = (
+		);
+		autoAttachOnCrash = 1;
+		breakpointsEnabled = 1;
+		configStateDict = {
+		};
+		customDataFormattersEnabled = 1;
+		debuggerPlugin = GDBDebugging;
+		disassemblyDisplayState = 0;
+		dylibVariantSuffix = "";
+		enableDebugStr = 1;
+		environmentEntries = (
+		);
+		executableSystemSymbolLevel = 0;
+		executableUserSymbolLevel = 0;
+		libgmallocEnabled = 0;
+		name = TranswarpTest;
+		savedGlobals = {
+		};
+		sourceDirectories = (
+		);
+		variableFormatDictionary = {
+			$mm0 = 1;
+			$mm1 = 1;
+			$mm2 = 1;
+			$mm3 = 1;
+			$mm4 = 1;
+			$mm5 = 1;
+			$mm6 = 1;
+			$mm7 = 1;
+			$mxcsr = 1;
+			$xmm0 = 1;
+			$xmm1 = 1;
+			$xmm2 = 1;
+			$xmm3 = 1;
+			$xmm4 = 1;
+			$xmm5 = 1;
+			$xmm6 = 1;
+			$xmm7 = 1;
+		};
+	};
+	0A3AC9300CF70076008BE58A /* TranswarpTest.cpp */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {787, 985}}";
+			sepNavSelRange = "{270, 0}";
+			sepNavVisRange = "{0, 815}";
+			sepNavWindowFrame = "{{929, 38}, {846, 1136}}";
+		};
+	};
+	0AC8764F0CF85DF40004B2BA /* PBXBookmark */ = {
+		isa = PBXBookmark;
+		fRef = 50149BD909E781A5002DEE6A /* Transwarp.h */;
+	};
+	0AC876570CF862E50004B2BA /* PBXTextBookmark */ = {
+		isa = PBXTextBookmark;
+		fRef = 50149BD909E781A5002DEE6A /* Transwarp.h */;
+		name = "Transwarp.h: 21";
+		rLen = 0;
+		rLoc = 460;
+		rType = 0;
+		vrLen = 947;
+		vrLoc = 0;
+	};
+	50149BD909E781A5002DEE6A /* Transwarp.h */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {592, 576}}";
+			sepNavSelRange = "{460, 0}";
+			sepNavVisRange = "{0, 947}";
+			sepNavVisRect = "{{0, 0}, {939, 1024}}";
+			sepNavWindowFrame = "{{959, 434}, {651, 704}}";
+		};
+	};
+	5073E0C409E734A800EC74B6 /* TranswarpLLVM.cpp */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {787, 2912}}";
+			sepNavSelRange = "{387, 1}";
+			sepNavVisRange = "{0, 1822}";
+			sepNavVisRect = "{{0, 0}, {881, 1031}}";
+			sepNavWindowFrame = "{{62, 11}, {876, 1115}}";
+		};
+	};
+	5073E0C609E734A800EC74B6 /* TranswarpProj.xcconfig */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {919, 1025}}";
+			sepNavSelRange = "{0, 0}";
+			sepNavVisRange = "{0, 241}";
+			sepNavVisRect = "{{0, 0}, {939, 1024}}";
+			sepNavWindowFrame = "{{15, 20}, {978, 1153}}";
+		};
+	};
+	5073E0C709E734A800EC74B6 /* TranswarpTarget.xcconfig */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {939, 1024}}";
+			sepNavSelRange = "{0, 0}";
+			sepNavVisRect = "{{0, 0}, {939, 1024}}";
+			sepNavWindowFrame = "{{15, 20}, {978, 1153}}";
+		};
+	};
+	50B2938909F016FC00694E55 /* TranswarpPriv.h */ = {
+		uiCtxt = {
+			sepNavIntBoundsRect = "{{0, 0}, {787, 985}}";
+			sepNavSelRange = "{119, 0}";
+			sepNavVisRange = "{0, 528}";
+			sepNavVisRect = "{{0, 0}, {939, 1024}}";
+			sepNavWindowFrame = "{{56, 7}, {705, 681}}";
+		};
+	};
+	D2AAC09C05546B4700DB518D /* Transwarp */ = {
+		activeExec = 0;
+	};
+}

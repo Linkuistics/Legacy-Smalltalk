@@ -1,0 +1,41 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/win32/extras/3.4.3
+http://squeakvm.org/svn/squeak
+
+
+
+2003-04-08T21:31:01.000000Z
+540
+andreasraab
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+BBCompositing.cs
+file
+
+
+
+
+2008-09-30T01:29:40.000000Z
+6945906dae68df6c52a8faac533e2c52
+2003-04-08T21:31:01.000000Z
+540
+andreasraab
+has-props
+

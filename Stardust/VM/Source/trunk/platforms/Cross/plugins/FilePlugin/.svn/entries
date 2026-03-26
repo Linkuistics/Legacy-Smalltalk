@@ -1,0 +1,54 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/Cross/plugins/FilePlugin
+http://squeakvm.org/svn/squeak
+
+
+
+2005-12-31T00:51:12.680709Z
+1283
+rowledge
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+sqFilePluginBasicPrims.c
+file
+
+
+
+
+2008-09-30T01:30:28.000000Z
+92c385af3f02894ac582a672fbf58379
+2005-12-31T00:51:12.680709Z
+1283
+rowledge
+has-props
+
+FilePlugin.h
+file
+
+
+
+
+2008-09-30T01:30:28.000000Z
+4e8dafa22512abee8cc734f6a8b21b68
+2005-12-31T00:51:12.680709Z
+1283
+rowledge
+has-props
+

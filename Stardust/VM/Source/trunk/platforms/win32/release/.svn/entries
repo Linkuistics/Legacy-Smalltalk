@@ -1,0 +1,41 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/win32/release
+http://squeakvm.org/svn/squeak
+
+
+
+2002-05-11T18:20:21.000000Z
+385
+andreasraab
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+stub
+file
+
+
+
+
+2008-09-30T01:29:36.000000Z
+18e27802f029348de27b4a7a963dc5f5
+2002-05-11T18:20:21.000000Z
+385
+andreasraab
+has-props
+

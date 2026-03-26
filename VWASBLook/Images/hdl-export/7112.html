@@ -1,0 +1,90 @@
+<html>
+<head>
+<title>Resource Detail</title>
+<link href="_RES_/css/common.css" rel="stylesheet" type="text/css">
+<link href="_RES_/css/internal.css" rel="stylesheet" type="text/css">
+<script type="text/javascript">
+<!--
+var externalSite;
+function nw(newloc) {
+  if (externalSite && externalSite.closed) {
+    externalSite = null;
+  }
+  externalSite = window.open(newloc, "external");
+  externalSite.focus();
+}
+
+function refreshParent() {
+// refresh the parent page when an item is added to the cart
+ if (window.opener) {
+   if (window.opener.refreshReminder && window.opener.refreshReminder==true) { 
+     window.opener.refreshMe();
+   }
+ }
+ return true;
+}
+function setReminder(){
+if (window.opener && !window.opener.closed) {
+  window.opener.refreshReminder = true;
+  }
+}
+
+// -->
+  
+</script>
+</head>
+<body onload="refreshParent()">
+<table class="Main">
+<tr>
+<td class="LeftStrip" rowspan="2"><img src="_RES_/images/spacer.gif" width="39" alt="spacer"> </td>
+<td class="NavStrip">&nbsp;</td>
+<td class="RightStrip" rowspan="2">&nbsp;</td>
+</tr>
+
+<tr height="100%">
+<td class="Content">
+<div class="PageTitle"><span class="L1">Image Detail</span> <span class="L2"></span></div>
+
+<!-- <div class='P'>&nbsp;</div> -->
+<div class="LC">
+<div class="P">
+<h4>1 Litre Garden Pressure Sprayer - E1204SMA</h4>
+</div>
+
+<div class="imagebox"><img src="resource/bundle.1/illusionId=7112&f=image:jpeg&w=253&h=253&c=published/resource/1_Litre_Garden_Pressure_Spr.jpg" border="0"></div>
+
+<div class="P"><span style="font-size=0.9em;font-weight=bold"></span></div>
+
+<div class="P">Resource is used in the following products: 
+
+<ul><li><a href="javascript: nw('/Hills.HillsBranded.Website/product?code=E1204SMA');">1 Litre Pressure Sprayer</a></li></ul>
+</div>
+
+<div class="P"><b>Resource Id:</b></div>
+
+<div class="Indent">7112</div>
+
+<div class="P">
+<b>Description: </b>
+</div>
+<div class="Indent">1 Litre Garden Pressure Sprayer - BH220049</div>
+<div class="P">
+<b>Notes: </b>
+</div>
+<div class="Indent"></div>
+
+
+<div class="P"><B>History of use by HHP All Customers</B></div>
+
+<div class="Indent"><span xmlns:h="http://hills.com.au/DigitalLibrary/Resource/History" class="Indent">No history of use to report</span>
+</div>
+</div>
+
+<form>
+<div style="float:right"><button type="button" onclick="window.close()">Close Window</button></div>
+</form>
+</td>
+</tr>
+</table>
+</body>
+</html>

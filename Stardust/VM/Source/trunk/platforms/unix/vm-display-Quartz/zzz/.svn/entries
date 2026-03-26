@@ -1,0 +1,41 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/unix/vm-display-Quartz/zzz
+http://squeakvm.org/svn/squeak
+
+
+
+2006-10-18T16:17:11.789374Z
+1571
+piumarta
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+sqUnixQuartz.m
+file
+
+
+
+
+2008-09-30T01:30:14.000000Z
+7d7bcb5e090978b2f0e5888dc603dcc3
+2006-10-18T16:17:11.789374Z
+1571
+piumarta
+has-props
+

@@ -1,0 +1,83 @@
+body {
+	font-size: 11px;
+	font-family: Verdana;
+	margin: 0;
+}
+
+.classHeader
+{
+	background-color: rgb(77, 186,255);
+	padding: 1em;
+}
+
+.superSeps
+{
+	font-weight: bold;
+	color: green;
+}
+
+a
+{
+	text-decoration: none;
+	border-bottom: 1px dotted black;
+}
+
+.comment
+{
+	padding: 1em;
+	margin: 1em;
+	border: 1px dotted grey;
+	background-color: rgb(240,240,240);
+}
+
+.vars
+{
+	margin: 1ex 1em 1ex 1em;
+}
+
+.vars .label
+{
+	color: rgb(0, 119, 0);
+	font-weight: bold;
+}
+
+.methodsHeading
+{
+	margin: 1em 0 1ex 0;
+	padding: 1em;
+	background-color: rgb(77, 186,255);
+	font-weight: bold;
+}
+
+.selector
+{
+	margin-left: 1em;
+	margin-right: 1em;
+	padding-bottom: 1ex;
+}
+
+.selector a
+{
+	padding-bottom: 2px;
+}
+
+.selector .keyword
+{
+	font-weight: bold;
+	color: rgb(30, 0, 0);
+}
+
+.selector .arg
+{
+	color: rgb(100, 100, 180);
+}
+
+.marker
+{
+	font-family: Tahoma;
+	font-size: 9px;
+	padding: 1px 3px 1px 3px;
+	background-color: rgb(255,92,92);
+	border: 1px solid rgb(128,0,0);
+	-webkit-border-radius: 4px;
+}

@@ -1,0 +1,29 @@
+
+a:active     { font-family: Trebuchet MS;}
+h1           { font-family: Trebuchet MS; font-size: 24pt; color: #000080; font-weight: bold; text-align:left; line-height:100%; margin-top:6; margin-bottom:18; margin-left:12; margin-right:2 }
+h2           { font-family: Trebuchet MS; font-size: 18pt; color: #000080; text-align:left; line-height:150%; margin-top:0; margin-bottom:10; margin-left:12; margin-right:6 }
+h3           { font-family: Trebuchet MS; font-size: 14pt; color: #800000; text-align:left; line-height:100%; margin-left:12; margin-right:6; margin-top:6; margin-bottom:6 }
+body         { font-family: Trebuchet MS; font-size: 10pt; text-align: left; line-height: 
+               100%; margin-top: 4; margin-bottom: 6; word-spacing:0; margin-left:12; margin-right:6 }
+li           { font-family: Trebuchet MS; font-size: 10pt; line-height:150%; margin-top:0; margin-bottom:2 }
+p            { font-family: Trebuchet MS; font-size: 10pt; text-align: left; line-height: 
+               150%; margin-top: 12; margin-bottom: 12; word-spacing:0; margin-left:12; margin-right:6 }
+a:link       { font-family: Trebuchet MS;  }
+a            { font-family: Trebuchet MS;}
+address      { text-align: left; line-height: 150%; margin-top: 0; margin-bottom: 10; font-family:Trebuchet MS; font-size:10pt }h5           { font-family: Trebuchet MS; font-size: 10pt; line-height: 150%; text-align: 
+               left; margin-top: 6; margin-bottom: 12; margin-left:12; margin-right:6 }
+a:visited    { font-family: Trebuchet MS;}
+pre          { font-family: Trebuchet MS; font-size: 10pt }
+select       { font-family: Trebuchet MS; font-size: 10pt }
+table        { font-family: Trebuchet MS; font-size: 10pt; margin-left:12; margin-right:6; text-align:left }
+button       { font-family: Trebuchet MS; font-size: 10pt }
+button       { font-family: Trebuchet MS; font-size: 10pt }
+fieldset     { font-family: Trebuchet MS; font-size: 10pt }
+html         { font-size: 10pt; font-family: Trebuchet MS }
+hr           { font-family: Trebuchet MS; font-size: 10pt }
+input        { font-family: Trebuchet MS; font-size: 10pt }
+legend       { font-family: Trebuchet MS; font-size: 10pt }
+option       { font-family: Trebuchet MS; font-size: 10pt }
+ul           { font-family: Trebuchet MS; font-size: 10pt; text-align: left }
+ol           { font-family: Trebuchet MS; font-size: 10pt }
+h4           { font-family: Trebuchet MS; font-size: 14pt; color: #800000 }

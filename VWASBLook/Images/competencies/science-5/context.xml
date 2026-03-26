@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<group title="Elementary Science - Grade 5">
+  <group title="People">
+    <competency id="1"/>
+    <competency id="2"/>
+    <competency id="3"/>
+  </group>
+  <group title="Animals">
+    <competency id="4"/>
+    <competency id="5"/>
+  </group>
+  <group title="Plants">
+    <competency id="6"/>
+    <competency id="7"/>
+  </group>
+  <group title="Materials">
+    <competency id="8"/>
+    <competency id="9"/>
+  </group>
+  <group title="Energy">
+    <competency id="10"/>
+    <competency id="11"/>
+    <competency id="12"/>
+    <competency id="13"/>
+  </group>
+  <group title="The Earth.">
+    <competency id="14"/>
+    <competency id="15"/>
+    <competency id="16"/>
+    <competency id="17"/>
+    <competency id="18"/>
+  </group>
+  <group title="The Solar System.">
+    <competency id="19"/>
+    <competency id="20"/>
+    <competency id="21"/>
+    <competency id="22"/>
+  </group>
+</group>

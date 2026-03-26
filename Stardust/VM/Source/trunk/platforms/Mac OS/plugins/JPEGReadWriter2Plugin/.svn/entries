@@ -1,0 +1,41 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/Mac%20OS/plugins/JPEGReadWriter2Plugin
+http://squeakvm.org/svn/squeak
+
+
+
+2001-10-24T23:11:49.000000Z
+2
+rowledge
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+JConfig.h
+file
+
+
+
+
+2008-09-30T01:29:03.000000Z
+cdcf3da7368c4dd014d46acec052de7c
+2001-10-24T23:11:49.000000Z
+2
+rowledge
+has-props
+

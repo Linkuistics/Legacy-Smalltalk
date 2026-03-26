@@ -1,0 +1,40 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/unix/src/plugins/RomePlugin
+http://squeakvm.org/svn/squeak
+
+
+
+2008-05-09T18:29:19.940884Z
+1870
+piumarta
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+RomePlugin.c
+file
+
+
+
+
+2008-09-30T01:29:47.000000Z
+f595eed85cf7611b2fabe562a7cfa4c4
+2008-05-09T18:29:19.940884Z
+1870
+piumarta
+

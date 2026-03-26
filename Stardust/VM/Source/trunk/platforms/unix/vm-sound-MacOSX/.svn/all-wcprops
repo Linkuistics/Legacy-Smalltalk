@@ -1,0 +1,29 @@
+K 25
+svn:wc:ra_dav:version-url
+V 62
+/svn/squeak/!svn/ver/1857/trunk/platforms/unix/vm-sound-MacOSX
+END
+Makefile.inc
+K 25
+svn:wc:ra_dav:version-url
+V 74
+/svn/squeak/!svn/ver/620/trunk/platforms/unix/vm-sound-MacOSX/Makefile.inc
+END
+acinclude.m4
+K 25
+svn:wc:ra_dav:version-url
+V 74
+/svn/squeak/!svn/ver/620/trunk/platforms/unix/vm-sound-MacOSX/acinclude.m4
+END
+sqUnixSoundMacOSX.c
+K 25
+svn:wc:ra_dav:version-url
+V 82
+/svn/squeak/!svn/ver/1857/trunk/platforms/unix/vm-sound-MacOSX/sqUnixSoundMacOSX.c
+END
+sqUnixSoundDebug.h
+K 25
+svn:wc:ra_dav:version-url
+V 80
+/svn/squeak/!svn/ver/847/trunk/platforms/unix/vm-sound-MacOSX/sqUnixSoundDebug.h
+END

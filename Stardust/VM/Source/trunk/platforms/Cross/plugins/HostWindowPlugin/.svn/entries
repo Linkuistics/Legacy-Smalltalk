@@ -1,0 +1,40 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/Cross/plugins/HostWindowPlugin
+http://squeakvm.org/svn/squeak
+
+
+
+2005-01-13T03:58:53.914568Z
+936
+johnmci
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+HostWindowPlugin.h
+file
+
+
+
+
+2008-09-30T01:30:21.000000Z
+7c8e60ab812db972f7888b7005c0aaaf
+2005-01-13T03:58:53.914568Z
+936
+johnmci
+

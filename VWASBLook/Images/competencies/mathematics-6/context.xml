@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<group title="Elementary Mathematics - Grade Six">
+  <group title="Whole Numbers">
+    <competency id="1"/>
+  </group>
+  <group title="Decimal Numbers">
+    <competency id="2"/>
+    <competency id="3"/>
+    <competency id="4"/>
+    <competency id="5"/>
+  </group>
+  <group title="Rational Numbers">
+    <competency id="6"/>
+    <competency id="7"/>
+    <competency id="8"/>
+    <competency id="9"/>
+    <competency id="10"/>
+    <competency id="11"/>
+    <competency id="12"/>
+    <competency id="13"/>
+  </group>
+  <group title="Percent">
+    <competency id="14"/>
+  </group>
+  <group title="Geometry">
+    <competency id="15"/>
+  </group>
+  <group title="Measurement">
+    <competency id="16"/>
+    <competency id="17"/>
+    <competency id="18"/>
+    <competency id="19"/>
+    <competency id="20"/>
+  </group>
+  <group title="Graphs">
+    <competency id="21"/>
+  </group>
+</group>

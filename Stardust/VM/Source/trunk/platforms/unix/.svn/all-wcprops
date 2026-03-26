@@ -1,0 +1,29 @@
+K 25
+svn:wc:ra_dav:version-url
+V 46
+/svn/squeak/!svn/ver/1905/trunk/platforms/unix
+END
+README.SVN
+K 25
+svn:wc:ra_dav:version-url
+V 57
+/svn/squeak/!svn/ver/1416/trunk/platforms/unix/README.SVN
+END
+ChangeLog
+K 25
+svn:wc:ra_dav:version-url
+V 56
+/svn/squeak/!svn/ver/1868/trunk/platforms/unix/ChangeLog
+END
+README
+K 25
+svn:wc:ra_dav:version-url
+V 53
+/svn/squeak/!svn/ver/1416/trunk/platforms/unix/README
+END
+Makefile
+K 25
+svn:wc:ra_dav:version-url
+V 55
+/svn/squeak/!svn/ver/1025/trunk/platforms/unix/Makefile
+END

@@ -1,0 +1,52 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/unix/plugins/OggPlugin
+http://squeakvm.org/svn/squeak
+
+
+
+2008-04-28T19:11:59.143413Z
+1859
+piumarta
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+Makefile.inc
+file
+
+
+
+
+2008-09-30T01:29:42.000000Z
+9bb0480d6de73c6e57bdd70d2d6b983f
+2008-04-28T19:11:59.143413Z
+1859
+piumarta
+
+acinclude.m4
+file
+
+
+
+
+2008-09-30T01:29:42.000000Z
+a6eb6f9ffb04ad2744ee97af57de78c5
+2008-04-28T19:11:59.143413Z
+1859
+piumarta
+

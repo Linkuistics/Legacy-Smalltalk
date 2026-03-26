@@ -1,0 +1,41 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/unix/vm-display-Quartz/Resources/SqueakHelp/images
+http://squeakvm.org/svn/squeak
+
+
+
+2003-08-07T02:44:58.000000Z
+620
+piumarta
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+bookicon.gif
+file
+
+
+
+
+2008-09-30T01:30:14.000000Z
+e7bb56fd7e3e43497519b03401ace5fa
+2003-08-07T02:44:58.000000Z
+620
+piumarta
+has-props
+

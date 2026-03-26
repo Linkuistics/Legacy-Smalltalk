@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<group title="Secondary Mathematics - Third Year - Geometry">
+  <group title="Geometry of Shape and Size">
+    <competency id="1"/>
+    <competency id="2"/>
+    <competency id="3"/>
+    <competency id="4"/>
+  </group>
+  <group title="Geometric Relations">
+    <competency id="5"/>
+    <competency id="6"/>
+    <competency id="7"/>
+    <competency id="8"/>
+    <competency id="9"/>
+  </group>
+  <group title="Triangle Congruence">
+    <competency id="10"/>
+    <competency id="11"/>
+  </group>
+  <group title="Properties of Quadrilaterals">
+    <competency id="12"/>
+    <competency id="13"/>
+    <competency id="14"/>
+  </group>
+  <group title="Similarity">
+    <competency id="15"/>
+    <competency id="16"/>
+    <competency id="17"/>
+  </group>
+  <group title="Circles">
+    <competency id="18"/>
+  </group>
+  <group title="Plane Coordinate Geometry">
+    <competency id="19"/>
+    <competency id="20"/>
+    <competency id="21"/>
+    <competency id="22"/>
+  </group>
+</group>

@@ -1,0 +1,168 @@
+.Skin_standout .body .outer
+{
+	border-top: 1px solid #AAA;
+	border-left: 1px solid #CCC;
+	border-bottom: 1px solid #CCC;
+	border-right: 1px solid #CCC;
+	margin-bottom: 4px;
+}
+
+.Skin_standout .body .inner
+{
+	padding: 3px 6px 3px 6px;
+	background-color: #EEE;
+	border-left: 1px solid white;
+	border-bottom: 1px solid #AAA;
+	border-right: 1px solid #AAA;
+	border-top: 1px solid #DDD;
+}
+
+.Skin_standout .title .outer
+{
+	margin-top: 4px;
+}
+
+.Skin_standout .title .inner
+{
+	padding: 3px 6px 3px 6px;
+	color: white;
+}
+
+.Skin_standout .title a
+{
+	color: white;
+	border-bottom: 1px dotted white;
+}
+
+.Skin_standout .title a:hover
+{
+	border-bottom: 1px solid white;
+}
+
+.Skin_standout .title_blue .outer
+{
+	border-top: 1px solid #238;
+	border-left: 1px solid #238;
+	border-bottom: 1px solid #03C;
+	border-right: 1px solid #CCC;
+}
+
+.Skin_standout .title_blue .inner
+{
+	background-color: #06E;
+	border-top: 1px solid #3AE;
+	border-left: 1px solid #3AE;
+	border-right: 1px solid #03C;
+}
+
+.Skin_standout .title_red .outer
+{
+	border-top: 1px solid #822;
+	border-left: 1px solid #822;
+	border-bottom: 1px solid #C33;
+	border-right: 1px solid #CCC;
+}
+
+.Skin_standout .title_red .inner
+{
+	background-color: #E33;
+	border-top: 1px solid #E77;
+	border-left: 1px solid #E77;
+	border-right: 1px solid #C33;
+}
+
+.Skin_standout .title_orange .outer
+{
+	border-top: 1px solid #832;
+	border-left: 1px solid #832;
+	border-bottom: 1px solid #C30;
+	border-right: 1px solid #CCC;
+}
+
+.Skin_standout .title_orange .inner
+{
+	background-color: #E60;
+	border-top: 1px solid #EA3;
+	border-left: 1px solid #EA3;
+	border-right: 1px solid #C30;
+}
+
+.Skin_standout .title_pink .outer
+{
+	border-top: 1px solid #823;
+	border-left: 1px solid #823;
+	border-bottom: 1px solid #C03;
+	border-right: 1px solid #CCC;
+}
+
+.Skin_standout .title_pink .inner
+{
+	background-color: #E06;
+	border-top: 1px solid #E3A;
+	border-left: 1px solid #E3A;
+	border-right: 1px solid #C03;
+}
+
+.Skin_standout .title_cyan .outer
+{
+	border-top: 1px solid #382;
+	border-left: 1px solid #382;
+	border-bottom: 1px solid #280;
+	border-right: 1px solid #CCC;
+}
+
+.Skin_standout .title_cyan .inner
+{
+	background-color: #4C0;
+	border-top: 1px solid #AE3;
+	border-left: 1px solid #AE3;
+	border-right: 1px solid #280;
+}
+
+.Skin_standout .title_green .outer
+{
+	border-top: 1px solid #282;
+	border-left: 1px solid #282;
+	border-bottom: 1px solid #080;
+	border-right: 1px solid #CCC;
+}
+
+.Skin_standout .title_green .inner
+{
+	background-color: #2A2;
+	border-top: 1px solid #5D5;
+	border-left: 1px solid #5D5;
+	border-right: 1px solid #080;
+}
+
+.Skin_standout div.separator
+{
+	height: 1px;
+	background-color: #DDD;
+	margin: 5px 0 3px 0;
+}
+
+table.Skin_resources
+{
+	border: 1px solid #999;
+	margin-top: 1em;
+}
+
+table.Skin_resources tr.title td
+{
+	font-weight: bold;
+	background-color: #eee;
+	padding: 3px 1ex 3px 1ex;
+	border-top: 1px solid #999;
+	border-bottom: 1px solid #999;
+}
+
+table.Skin_resources tr.resource td
+{
+	padding: 1px 1ex 3px 1ex;
+}
+
+table.Skin_resources td.modified
+{
+	text-align: right;
+}

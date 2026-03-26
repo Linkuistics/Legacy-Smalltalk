@@ -1,0 +1,136 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/unix
+http://squeakvm.org/svn/squeak
+
+
+
+2008-08-07T17:54:26.196434Z
+1905
+piumarta
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+vm-sound-null
+dir
+
+vm-sound-custom
+dir
+
+plugins
+dir
+
+vm
+dir
+
+vm-sound-ALSA
+dir
+
+vm-sound-NAS
+dir
+
+npsqueak
+dir
+
+src
+dir
+
+ChangeLog
+file
+
+
+
+
+2008-09-30T01:30:18.000000Z
+df34024d151de116c861e4eba8699052
+2008-05-09T18:18:12.335003Z
+1868
+piumarta
+has-props
+
+misc
+dir
+
+vm-display-X11
+dir
+
+vm-display-custom
+dir
+
+vm-display-null
+dir
+
+README
+file
+
+
+
+
+2008-09-30T01:30:18.000000Z
+f22836a004041dc98ff8a4f635019f2c
+2006-04-10T19:54:59.669929Z
+1416
+piumarta
+has-props
+
+vm-sound-MacOSX
+dir
+
+README.SVN
+file
+
+
+
+
+2008-09-30T01:30:18.000000Z
+ca93683a454b630024dace4f6725acf9
+2006-04-10T19:54:59.669929Z
+1416
+piumarta
+has-props
+
+config
+dir
+
+doc
+dir
+
+vm-display-fbdev
+dir
+
+vm-display-Quartz
+dir
+
+vm-sound-OSS
+dir
+
+vm-sound-Sun
+dir
+
+Makefile
+file
+
+
+
+
+2008-09-30T01:30:18.000000Z
+99c29fc6f2059239d762f4a768c0501a
+2005-03-17T06:48:09.727670Z
+1025
+piumarta
+

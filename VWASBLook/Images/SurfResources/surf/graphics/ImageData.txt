@@ -1,0 +1,20 @@
+Disclosure.{Open,Closed}	9x9
+
+Tick				9x11
+Box					9x11
+BoxWithTick 9x11
+Cross				9x11
+
+MagnifyingGlass	11x11
+
+Button.{Add,Delete,Move_Down,Move_Up,Move_Left,Move_Right}[.Disabled]	8x8
+
+ArrowInBox	10x9
+
+LittlePage	8x10
+
+Button.Round.{Plus,Minus,Help}	12x12
+
+Warning	12x12
+
+Plus	8x8

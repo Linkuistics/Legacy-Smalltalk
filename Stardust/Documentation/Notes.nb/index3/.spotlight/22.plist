@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>keywords</key>
+	<string></string>
+	<key>txt</key>
+	<string>Programatic Class Renaming (Object allSubclasses select: [ :x | x isMeta not and: [ x name startsWith: 'LUI']]) do: [ :x |
+	Transcript show: x name; cr.
+	 (RenameClassRefactoring 
+		rename: x
+		to: 'LSD', (x name allButFirst: 3)) execute.
+] </string>
+</dict>
+</plist>

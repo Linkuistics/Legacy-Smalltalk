@@ -1,0 +1,41 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/Mac%20OS/plugins/AsynchFilePlugin
+http://squeakvm.org/svn/squeak
+
+
+
+2005-05-20T19:01:32.178110Z
+1181
+johnmci
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+sqMacAsyncFilePrims.c
+file
+
+
+
+
+2008-09-30T01:29:18.000000Z
+3ba54594ec16fc43ceb613c875eb3ced
+2005-05-20T19:01:32.178110Z
+1181
+johnmci
+has-props
+

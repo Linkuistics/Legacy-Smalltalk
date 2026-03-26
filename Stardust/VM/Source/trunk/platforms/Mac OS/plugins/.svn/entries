@@ -1,0 +1,130 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/Mac%20OS/plugins
+http://squeakvm.org/svn/squeak
+
+
+
+2008-04-10T18:16:36.954034Z
+1841
+johnmci
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+SerialExtendedPlugin
+dir
+
+JPEGReadWriter2Plugin
+dir
+
+SecurityPlugin
+dir
+
+Mpeg3Plugin
+dir
+
+InternetConfigPlugin
+dir
+
+SerialPlugin
+dir
+
+CroquetPlugin
+dir
+
+ServicesPlugin
+dir
+
+PrintJobPlugin
+dir
+
+SoundPlugin
+dir
+
+LocalePlugin
+dir
+
+ClipboardExtended
+dir
+
+ExuperyPlugin
+dir
+
+DropPlugin
+dir
+
+KedamaPlugin2
+dir
+
+HostWindowPlugin
+dir
+
+CurlPlugin
+dir
+
+UUIDPlugin
+dir
+
+FileCopyPlugin
+dir
+
+MacMenubarPlugin
+dir
+
+SqueakFFIPrims
+dir
+
+B3DAcceleratorPlugin
+dir
+
+SpellingPlugin
+dir
+
+OpenALPlugin
+dir
+
+FloatMathPlugin
+dir
+
+FilePlugin
+dir
+
+KedamaPlugin
+dir
+
+MIDIPlugin
+dir
+
+TestOSAPlugin
+dir
+
+UnixOSProcessPlugin
+dir
+
+AsynchFilePlugin
+dir
+
+SocketPlugin
+dir
+
+QuicktimePlugin
+dir
+
+JoystickTabletPlugin
+dir
+

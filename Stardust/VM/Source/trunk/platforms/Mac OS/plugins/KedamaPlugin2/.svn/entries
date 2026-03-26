@@ -1,0 +1,68 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/Mac%20OS/plugins/KedamaPlugin2
+http://squeakvm.org/svn/squeak
+
+
+
+2007-08-17T20:28:02.654551Z
+1750
+johnmci
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+Kedama.xcodeproj.zip
+file
+
+
+
+
+2008-09-30T01:29:06.000000Z
+0c0fe769cd09862c0ee5d72cc5373829
+2007-08-17T20:28:02.654551Z
+1750
+johnmci
+has-props
+
+KedamaPlugin2.st
+file
+
+
+
+
+2008-09-30T01:29:06.000000Z
+5571c8f2aea09717dc06f3b6553ca42f
+2007-08-17T20:28:02.654551Z
+1750
+johnmci
+
+Info-KedamaPlugin__Upgraded_.plist
+file
+
+
+
+
+2008-09-30T01:29:06.000000Z
+14b5cef28b189a07d79605102b437518
+2007-08-17T20:28:02.654551Z
+1750
+johnmci
+
+English.lproj
+dir
+

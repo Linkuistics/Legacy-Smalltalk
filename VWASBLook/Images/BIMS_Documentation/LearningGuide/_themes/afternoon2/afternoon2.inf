@@ -1,0 +1,22 @@
+[info]
+refcount=4
+version=1.21
+readonly=0
+codepage=65001
+format=2
+title=Afternoon2
+[titles]
+1033=Afternoon2
+[Fonts]
+windows-1250, TR=Arial
+windows-1251, TR=Arial
+windows-1253, TR=Arial
+windows-1254, TR=Arial
+windows-1255, TR=Arial
+windows-1256, TR=Arial
+windows-1257, TR=Arial
+windows-874, TR=Tahoma
+shift_jis, TR=ＭＳ Ｐゴシック
+gb2312, TR=宋体
+ks_c_5601-1987, TR=돋움
+big5, TR=新細明體

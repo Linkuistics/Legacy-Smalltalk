@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>keywords</key>
+	<string></string>
+	<key>txt</key>
+	<string>LinkuisticsUI Task List Change management for code tools Fix selection bugs in OB Recast non-OB menu items as Commands Catch error in commando command execution Merge identical commands, show submenu for multiple enablements. Clean up propagation of context in menus - send 'adjustToContext: xxx' before showing subMenus Clean up command enablement wrt requiredContextClass - enable more than one? Alternatively using multiple-command merging. Rollover display of entire list item - also selection? External focus indication Senders/Implementers button two-level activation (hold down/press) Reader/Writer/Accessor navigation for variables Versions code tool Free up control key for drag/hover/click Extra controls in list headers (OB filter switching?) Borders e.g. Change Sorters Help button for search field Arrow navigation in Tree : PluggableListMorph&gt;&gt;specialKeyPressed Node reveal in Tree MI for Squeak MC2 integration Hierarchy in method category list for extensions Replace Menu mouse handling with MenuMouseTracker controller Replace old menus with new menu system Remove eToys Add alpha vs. hierarchic in classes list (maybe OB filter switching) Type/value icons in debugger Make AnnotationPanel elements structured and navigable Improve dialogs and filtered menus/lists New code formatter Window chrome ? Split Recent/All packages list ? Split SmartGroup/Searches list ? Compile Aqua VM Check out Ffenestri Integrate LLVM/Clang Integrate WebKit </string>
+</dict>
+</plist>

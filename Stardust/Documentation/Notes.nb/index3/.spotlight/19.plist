@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>keywords</key>
+	<string></string>
+	<key>txt</key>
+	<string>Programatic Category Changes Object allSubclasses do: [ :c |
+	| o |
+	o := c organization.
+	o categories copy do: [ :x |
+		| oldPrefix |
+		oldPrefix := '*linkuisticsui-ob-' asLowercase.
+		(x asLowercase startsWith: oldPrefix ) ifTrue: [
+			| newPrefix |
+			newPrefix := '*Linkuistics-Core-', (x allButFirst: oldPrefix size).
+			o renameCategory: x toBe: newPrefix
+		]
+	]
+].
+ </string>
+</dict>
+</plist>

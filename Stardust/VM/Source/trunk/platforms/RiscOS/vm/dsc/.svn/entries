@@ -1,0 +1,41 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/RiscOS/vm/dsc
+http://squeakvm.org/svn/squeak
+
+
+
+2005-01-31T21:35:40.804280Z
+947
+rowledge
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+block
+file
+
+
+
+
+2008-09-30T01:29:35.000000Z
+420a13e7678c736166fc4e4680fc0904
+2005-01-31T21:35:40.804280Z
+947
+rowledge
+has-props
+

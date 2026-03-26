@@ -1,0 +1,2 @@
+define class: #{MITest.MISubTestClass} superclass: #{MITestClass} is: [ :def | ]
+"define namespace: #{MITest.MISubTestClass} is: [ :def | ]"

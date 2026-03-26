@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>keywords</key>
+	<string></string>
+	<key>txt</key>
+	<string>To Use VMMaker Universe Browser: Install VMMaker 3.8b6.1 File Browser: Load FreeTypeBitBltSimulation.1.cs from Addons/FreeType. Monticello Browser: Add Addons/ as 'directory with subdirectories' repository Monticello Browser: Load FreeType-Base and FreeType-Plugin mcz </string>
+</dict>
+</plist>

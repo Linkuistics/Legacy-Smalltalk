@@ -1,0 +1,54 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/Cross/plugins/SurfacePlugin
+http://squeakvm.org/svn/squeak
+
+
+
+2003-03-09T00:45:32.000000Z
+529
+andreasraab
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+SurfacePlugin.c
+file
+
+
+
+
+2008-09-30T01:30:29.000000Z
+22f095abc1b30e9d74dd03f8ff0d938b
+2003-03-09T00:45:32.000000Z
+529
+andreasraab
+has-props
+
+SurfacePlugin.h
+file
+
+
+
+
+2008-09-30T01:30:29.000000Z
+7265872a079344963e086c8f91df2fd5
+2001-10-24T23:11:49.000000Z
+2
+rowledge
+has-props
+

@@ -1,0 +1,124 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/unix/src/vm/intplugins
+http://squeakvm.org/svn/squeak
+
+
+
+2008-05-09T18:29:19.940884Z
+1870
+piumarta
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+Klatt
+dir
+
+JPEGReadWriter2Plugin
+dir
+
+ZipPlugin
+dir
+
+SecurityPlugin
+dir
+
+JPEGReaderPlugin
+dir
+
+Mpeg3Plugin
+dir
+
+SerialPlugin
+dir
+
+FFTPlugin
+dir
+
+CroquetPlugin
+dir
+
+StarSqueakPlugin
+dir
+
+MiscPrimitivePlugin
+dir
+
+GeniePlugin
+dir
+
+SoundPlugin
+dir
+
+LocalePlugin
+dir
+
+Matrix2x3Plugin
+dir
+
+DSAPrims
+dir
+
+FloatArrayPlugin
+dir
+
+DropPlugin
+dir
+
+SoundGenerationPlugin
+dir
+
+RePlugin
+dir
+
+BMPReadWriterPlugin
+dir
+
+B2DPlugin
+dir
+
+LargeIntegers
+dir
+
+FloatMathPlugin
+dir
+
+FilePlugin
+dir
+
+BitBltPlugin
+dir
+
+ADPCMCodecPlugin
+dir
+
+SoundCodecPrims
+dir
+
+AsynchFilePlugin
+dir
+
+SocketPlugin
+dir
+
+SurfacePlugin
+dir
+
+JoystickTabletPlugin
+dir
+

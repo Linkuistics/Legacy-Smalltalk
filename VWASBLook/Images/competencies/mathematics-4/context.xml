@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<group title="Elementary Mathematics - Grade Four">
+  <group title="Whole Numbers">
+    <competency id="1"/>
+    <competency id="2"/>
+  </group>
+  <group title="Addition">
+    <competency id="3"/>
+    <competency id="4"/>
+    <competency id="6"/>
+  </group>
+  <group title="Subtraction">
+    <competency id="7"/>
+    <competency id="8"/>
+    <competency id="9"/>
+  </group>
+  <group title="Multiplication">
+    <competency id="10"/>
+    <competency id="11"/>
+    <competency id="12"/>
+    <competency id="13"/>
+  </group>
+  <group title="Division">
+    <competency id="14"/>
+    <competency id="15"/>
+    <competency id="16"/>
+  </group>
+  <group title="Rational Numbers">
+    <competency id="17"/>
+    <competency id="18"/>
+    <competency id="19"/>
+    <competency id="20"/>
+  </group>
+  <group title="Fractions">
+    <competency id="21"/>
+    <competency id="22"/>
+    <competency id="23"/>
+    <competency id="24"/>
+    <competency id="25"/>
+    <competency id="26"/>
+  </group>
+  <group title="Geometry">
+    <competency id="27"/>
+    <competency id="28"/>
+  </group>
+  <group title="Measurement">
+    <competency id="29"/>
+    <competency id="30"/>
+    <competency id="31"/>
+  </group>
+  <group title="Graphs">
+    <competency id="32"/>
+  </group>
+</group>

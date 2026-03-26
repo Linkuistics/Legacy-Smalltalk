@@ -1,0 +1,40 @@
+8
+
+dir
+1921
+http://squeakvm.org/svn/squeak/trunk/platforms/unix/plugins/ImmX11Plugin
+http://squeakvm.org/svn/squeak
+
+
+
+2008-04-14T21:42:57.937873Z
+1853
+piumarta
+
+
+svn:special svn:externals svn:needs-lock
+
+
+
+
+
+
+
+
+
+
+
+fa1542d4-bde8-0310-ad64-8ed1123d492a
+
+acinclude.m4
+file
+
+
+
+
+2008-09-30T01:29:42.000000Z
+27515657c437c789c337ceab75e9dbc0
+2008-04-14T21:42:57.937873Z
+1853
+piumarta
+

@@ -1,0 +1,95 @@
+K 25
+svn:wc:ra_dav:version-url
+V 64
+/svn/squeak/!svn/ver/1858/trunk/platforms/unix/vm-display-Quartz
+END
+Squeak.h
+K 25
+svn:wc:ra_dav:version-url
+V 72
+/svn/squeak/!svn/ver/620/trunk/platforms/unix/vm-display-Quartz/Squeak.h
+END
+SqueakView.m
+K 25
+svn:wc:ra_dav:version-url
+V 76
+/svn/squeak/!svn/ver/620/trunk/platforms/unix/vm-display-Quartz/SqueakView.m
+END
+Makefile.in
+K 25
+svn:wc:ra_dav:version-url
+V 76
+/svn/squeak/!svn/ver/1571/trunk/platforms/unix/vm-display-Quartz/Makefile.in
+END
+mkinfo
+K 25
+svn:wc:ra_dav:version-url
+V 70
+/svn/squeak/!svn/ver/620/trunk/platforms/unix/vm-display-Quartz/mkinfo
+END
+Squeak.m
+K 25
+svn:wc:ra_dav:version-url
+V 72
+/svn/squeak/!svn/ver/620/trunk/platforms/unix/vm-display-Quartz/Squeak.m
+END
+Makefile.inc
+K 25
+svn:wc:ra_dav:version-url
+V 76
+/svn/squeak/!svn/ver/620/trunk/platforms/unix/vm-display-Quartz/Makefile.inc
+END
+sqUnixQuartz.m
+K 25
+svn:wc:ra_dav:version-url
+V 79
+/svn/squeak/!svn/ver/1858/trunk/platforms/unix/vm-display-Quartz/sqUnixQuartz.m
+END
+Info.plist.in
+K 25
+svn:wc:ra_dav:version-url
+V 77
+/svn/squeak/!svn/ver/732/trunk/platforms/unix/vm-display-Quartz/Info.plist.in
+END
+PkgInfo
+K 25
+svn:wc:ra_dav:version-url
+V 71
+/svn/squeak/!svn/ver/620/trunk/platforms/unix/vm-display-Quartz/PkgInfo
+END
+acinclude.m4
+K 25
+svn:wc:ra_dav:version-url
+V 76
+/svn/squeak/!svn/ver/620/trunk/platforms/unix/vm-display-Quartz/acinclude.m4
+END
+SqueakWindow.h
+K 25
+svn:wc:ra_dav:version-url
+V 78
+/svn/squeak/!svn/ver/620/trunk/platforms/unix/vm-display-Quartz/SqueakWindow.h
+END
+sqUnixQuartzGL.h
+K 25
+svn:wc:ra_dav:version-url
+V 80
+/svn/squeak/!svn/ver/620/trunk/platforms/unix/vm-display-Quartz/sqUnixQuartzGL.h
+END
+SqueakView.h
+K 25
+svn:wc:ra_dav:version-url
+V 76
+/svn/squeak/!svn/ver/620/trunk/platforms/unix/vm-display-Quartz/SqueakView.h
+END
+CPS.h
+K 25
+svn:wc:ra_dav:version-url
+V 69
+/svn/squeak/!svn/ver/620/trunk/platforms/unix/vm-display-Quartz/CPS.h
+END
+SqueakWindow.m
+K 25
+svn:wc:ra_dav:version-url
+V 78
+/svn/squeak/!svn/ver/620/trunk/platforms/unix/vm-display-Quartz/SqueakWindow.m
+END
